@@ -531,6 +531,33 @@ h1{letter-spacing:.005em}
 .toast{border-radius:16px;box-shadow:var(--sh2)}
 .sheet{border-radius:26px 26px 0 0;box-shadow:var(--sh2)}
 .sheet:before{content:"";justify-self:center;width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px 0 4px}
+/* Trucks list, truck page (pick your truck first) */
+.tpicks{display:grid;gap:12px}
+.tpick{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 14px 10px 10px;border-radius:18px;border:1.5px solid var(--line);border-left:8px solid var(--s);background:var(--panel);color:var(--ink);box-shadow:var(--sh1)}
+.tpick.st-idle{border-left-color:var(--line)}
+.tpick .tph{width:96px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--art-bg)}
+.tpick .tph img,.tpick .tph svg{width:100%;height:100%;object-fit:cover;display:block}
+.tpick b{font-family:var(--f-display);font-size:26px;line-height:1.1;display:block}
+.tpick small{display:flex;gap:7px;align-items:baseline;color:var(--muted);font-size:15px;line-height:1.3;margin-top:3px}
+.tpick small .dot{width:10px;height:10px;border-radius:50%;background:var(--s);flex:none;transform:translateY(1px)}
+.tpick.st-idle small .dot{background:var(--idle)}
+.tpick .chev{font-size:26px;color:var(--muted)}
+.tpick:active{transform:scale(.98)}
+.tpill{align-self:start;font-family:var(--f-body)}
+.tpage{display:grid;gap:12px}
+.tpage .pv.tpv img{height:auto}
+.tacts{display:grid;grid-template-columns:1fr;gap:10px}
+.tacts.one{grid-template-columns:1fr}
+.tacts .bigbtn{min-height:64px;font-size:19px;border-radius:16px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.15}
+.tacts .bigbtn svg{width:24px;height:24px}
+.tacts .bigbtn small{font-size:15px;font-weight:600;opacity:.9}
+.tpill{font-size:15px;vertical-align:middle}
+.btn.rsb{background:#0B7A6E;border-color:#0B7A6E;color:#fff}
+.tlast{font-size:15px;text-align:center}
+.tsetup{color:#E8590C;margin-top:6px}
+.tsetup svg{width:20px;height:20px}
+.item .rt.ilink{padding:0;border:0;background:none;cursor:pointer}
+.item .iname{border:0;background:none;padding:0;text-align:left;color:inherit;width:100%}
 </style>
 </head><body>
 <div class="wrap" id="app"><div class="loading">Loading trucks…</div></div>
@@ -832,15 +859,15 @@ function homeView(){
   const cards=trucks().map(t=>{ const s=truckState(t.id); const ph=photosFor('truck:'+t.id)[0];
     return '<button class="tcard" data-act="truck" data-t="'+t.id+'"><div class="pic">'+(ph?'<img src="'+esc(legacyThumb(ph))+'" alt="">':truckArt(t.name))+'</div><div class="meta"><h2>'+esc(t.name)+'</h2><span class="status st-'+s.st+'"><i class="dot"></i>'+esc(s.text)+'</span></div></button>'; }).join('');
   if(V.setup) return setupHome();
-  return homeDash(); return '<div class="whoami">Signed in as <b>'+esc(me())+'</b>'+(who()&&who().role!=='crew'?' ('+who().role+')':'')+' · <button data-act="signout">'+(V.arm==='signout'?'Tap again to sign out':'Sign out')+'</button></div>';
+  return homeList(); return '<div class="whoami">Signed in as <b>'+esc(me())+'</b>'+(who()&&who().role!=='crew'?' ('+who().role+')':'')+' · <button data-act="signout">'+(V.arm==='signout'?'Tap again to sign out':'Sign out')+'</button></div>';
 }
 function ago(ts){ const m=Math.round((Date.now()-ts)/60000); if(m<60) return m<2?'just now':m+' min ago'; const h=Math.round(m/60); if(h<24) return h+' hr ago'; const d=Math.round(h/24); return d===1?'yesterday':d+' days ago'; }
-function tabNow(){ const sc=V.screen; if(V.setup) return 'setup'; if(sc==='home') return 'home';
+function tabNow(){ const sc=V.screen; if(V.setup) return 'setup'; if(sc==='home') return 'home'; if(sc==='history') return V.backTo==='tab'?'history':'more'; if(['truck','node','move','restock','rsstart','rsreview'].includes(sc)) return 'home';
   if(['restock','rsstart','rsreview'].includes(sc)) return 'restock'; if((sc==='truck'||sc==='node')&&rsOn(V.tid)) return 'restock';
   if(sc==='truck'||sc==='node'||sc==='move') return 'check'; return 'more'; }
 function tabBar(){ const cur=tabNow(); const u=homeUnit(); const open=u?needsList(u.id).filter(x=>!x.done).length:0;
   const b=(id,icon,label,cls,badge)=>'<button class="'+(cls||'')+'" data-act="tab_'+id+'" aria-current="'+(cur===id?'page':'false')+'">'+ico(icon)+'<span>'+label+'</span>'+(badge?'<span class="dotb">'+badge+'</span>':'')+'</button>';
-  return '<nav class="tabbar" aria-label="Main"><div class="in">'+b('home','home','Home')+b('check','clip','Check')+b('restock','plusbox','Restock','',open||'')+(isAdmin()?b('setup','gear','Setup','setup'):'')+b('more','dots','More')+'</div></nav>'; }
+  return '<nav class="tabbar" aria-label="Main"><div class="in">'+b('home','truck','Trucks','',open||'')+b('history','clock','History')+(isAdmin()?b('setup','gear','Setup','setup'):'')+b('more','dots','More')+'</div></nav>'; }
 function unitChip(){ const u=homeUnit(); if(!u) return ''; const s=truckState(u.id); return '<button class="unitchip st-'+s.st+'" data-act="unitsheet" aria-label="Change unit"><i></i><span style="overflow:hidden;text-overflow:ellipsis">'+esc(u.name)+'</span><span class="car">▼</span></button>'; }
 function tabHead(title){ return setupBand()+'<header class="thead"><h1>'+esc(title)+'</h1>'+(trucks().length>1?unitChip():'')+'</header>'; }
 function unitSheet(){ if(!V.unitSheet) return ''; const u=homeUnit();
@@ -854,6 +881,43 @@ function moreView(){ const adm=isAdmin(); const w=who();
     '<div class="mlist">'+row('signout','out',V.arm==='signout'?'Tap again to sign out':'Sign out',w?'Signed in as '+esc(w.name)+(w.role!=='crew'?' ('+w.role+')':''):'')+'</div></div>';
 }
 function homeUnit(){ const T=trucks(); if(!T.length) return null; let id=V.unit||ls.get('rc3-unit',''); if(!T.some(t=>t.id===id)) id=T[0].id; V.unit=id; return truck(id); }
+function homeList(){
+  const T=trucks(); const h=new Date().getHours(); const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const head='<header class="thead"><div><div class="hello">'+hi+(me()?', '+esc(me().split(' ')[0]):'')+'</div><h1>Which truck?</h1></div></header>';
+  if(!T.length) return head+'<div class="card empty"><b>No units yet.</b><span class="muted">'+(isAdmin()?'Tap Setup below to add your first truck.':'A supervisor adds the trucks in Setup.')+'</span>'+(isAdmin()?'<button class="btn primary" data-act="mtrucks">Add a unit</button>':'')+'</div>';
+  return head+'<div class="tpicks">'+T.map(t=>{ const s=truckState(t.id); const ph=photosFor('truck:'+t.id)[0]; const rx=RS()&&RS().tid===t.id; const open=needsList(t.id).filter(x=>!x.done).length;
+    const st=rx?'prog':(s.st==='idle'&&open?'short':s.st); const line=rx?'Restock in progress':(s.st==='idle'&&open?s.text+' · '+open+' needed':s.text);
+    return '<button class="tpick st-'+st+'" data-act="truck" data-t="'+esc(t.id)+'"><span class="tph">'+(ph?'<img src="'+esc(legacyThumb(ph))+'" alt="">':truckArt(t.name))+'</span><span class="tm"><b>'+esc(t.name)+'</b><small><i class="dot"></i>'+esc(line)+'</small></span><span class="chev">›</span></button>'; }).join('')+'</div>';
+}
+function truckPhotoPanel(t){
+  const ph=photosFor('truck:'+t.id)[0]; const editing=V.setup; const cur=editing?null:curOf(t.id);
+  if(!ph){ if(!editing) return ''; return '<div class="card nophoto">'+ico('cam')+'<div class="stack" style="gap:8px"><span>Add one photo of '+esc(t.name)+'. Then you can draw a box over each compartment door.</span><button class="btn small primary" data-act="photo" data-k="truck:'+esc(t.id)+'" style="justify-self:start">'+ico('cam')+' Take or add photo</button></div></div>'; }
+  const C=topComps(t.id);
+  const spots=(t.spots||[]).map(sp=>{ const k=sp.node?node(sp.node):null; const st=k?nodeStats(k,cur).st:'idle';
+    const style='left:'+sp.x+'%;top:'+sp.y+'%;width:'+sp.w+'%;height:'+sp.h+'%'; const label=k?(k.code||k.name):'Pick what this is';
+    const cls='spot st-'+st+(k?'':' unlinked')+(editing&&V.spotSel===sp.id?' sel':'');
+    return editing?'<button class="'+cls+'" style="'+style+'" data-act="spotsel" data-s="'+esc(sp.id)+'"><span>'+esc(label)+'</span></button>':(k?'<button class="'+cls+'" style="'+style+'" data-act="open" data-n="'+esc(k.id)+'" aria-label="Open '+esc(k.name)+'"><span>'+esc(label)+'</span></button>':''); }).join('');
+  let html='<div class="pv tpv'+(editing?' editing':'')+'" id="pv" data-t="'+esc(t.id)+'"><img src="'+esc(legacyThumb(ph))+'" alt="" draggable="false">'+spots+'</div>';
+  if(editing){
+    html+='<p class="hint" style="margin-top:8px"><b>Drag on the photo</b> to draw a box over a compartment door. Tap a box to change it.</p>';
+    const sp=(t.spots||[]).find(x=>x.id===V.spotSel);
+    if(sp) html+='<div class="card spotpanel stack" style="margin-top:10px"><b>Which compartment is this?</b><select class="sinp" data-chg="tspotnode" data-t="'+esc(t.id)+'" data-s="'+esc(sp.id)+'"><option value="">Choose…</option>'+C.map(k=>'<option value="'+esc(k.id)+'" '+(k.id===sp.node?'selected':'')+'>'+esc((k.code?k.code+' · ':'')+k.name)+'</option>').join('')+'</select>'+
+      '<div class="row between"><button class="btn small danger" data-act="tspotdel" data-s="'+esc(sp.id)+'">Delete box</button><button class="btn small" data-act="spotsel" data-s="">Done with box</button></div></div>';
+    html+='<div class="phbar"><button class="btn small" data-act="photo" data-k="truck:'+esc(t.id)+'">'+ico('cam')+' Replace photo</button></div>';
+  }
+  return html;
+}
+function truckPage(t){
+  const s=truckState(t.id); const cur=curOf(t.id); const open=needsList(t.id).filter(x=>!x.done).length; const last=checksOf(t.id)[0];
+  const pst=cur?'prog':open?'short':s.st; const ptxt=cur?'Check in progress':open?open+' needed':s.st==='ok'?'Checked today':last?'Not checked today':'Never checked';
+  const top=topbar(t.name,'All trucks').replace(/<\/h1><\/header>$/,' <span class="pill st-'+pst+' tpill">'+esc(ptxt)+'</span></h1></header>');
+  const rsBtn='<button class="btn bigbtn rsb" data-act="trestock">'+ico('plusbox')+' Restock'+(open?' <small>'+open+' needed</small>':'')+'</button>';
+  let acts;
+  if(cur||V.startOpen===t.id) acts=checkCard(t.id)+(cur?'':'<button class="btn wide" data-act="tstartx" style="margin-top:8px">Cancel</button>')+'<div class="tacts one">'+rsBtn+'</div>';
+  else acts='<div class="tacts"><button class="btn go bigbtn" data-act="tstart">'+ico('clip')+' Start rig check</button>'+rsBtn+'</div>'+(last?'<div class="muted tlast">Last check '+esc(fmtDT(last.ts))+(last.crew&&crewArr(last.crew).length?' by '+esc(crewText(last.crew)):'')+'</div>':'');
+  const adm=isAdmin()?'<button class="btn wide tsetup" data-act="tab_setup">'+ico('gear')+' Truck setup</button>':'';
+  return top+'<div class="tpage">'+truckPhotoPanel(t)+acts+'<div class="sec"><span class="lbl">What\'s on '+esc(t.name)+'</span></div>'+truckBody(t)+adm+'</div>';
+}
 function homeDash(){
   const u=homeUnit(); const h=new Date().getHours(); const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const head='<header class="thead"><div><div class="hello">'+hi+(me()?', '+esc(me().split(' ')[0]):'')+'</div><h1>Rig Check</h1></div>'+(trucks().length>1?unitChip():'')+'</header>';
@@ -1203,18 +1267,19 @@ function summaryHTML(tid){
 function truckView(){
   const t=truck(V.tid); if(!t) return homeView();
   if(V.setup){ const rq=blsAll().filter(x=>!x.opt); const dn=rq.filter(it=>reqPlacedQty(t.id,it)>=Math.max(1,it.req)).length; return tabHead('Setup')+unitSheet()+(()=>{ const nC=containersOf(t.id).length; return '<div class="steps"><div class="step '+(nC?'done':'cur')+'"><span class="num">'+(nC?'✓':'1')+'</span><span><b>Compartments and bags</b><small>'+(nC?nC+' set up below. Add more any time.':'Add each compartment, then the bags inside it.')+'</small></span><span></span></div>'+
-      '<div class="step '+(dn===rq.length?'done':nC?'cur':'')+'"><span class="num">'+(dn===rq.length?'✓':'2')+'</span><span><b>Place the list (BLS + IALS)</b><small>'+dn+' of '+rq.length+' required items placed</small></span><button class="btn small '+(nC?'primary':'')+'" data-act="reqtruck">'+(dn?'Continue':'Start')+'</button></div></div>'; })()+truckBody(t); }
+      '<div class="step '+(dn===rq.length?'done':nC?'cur':'')+'"><span class="num">'+(dn===rq.length?'✓':'2')+'</span><span><b>Place the list (BLS + IALS)</b><small>'+dn+' of '+rq.length+' required items placed</small></span><button class="btn small '+(nC?'primary':'')+'" data-act="reqtruck">'+(dn?'Continue':'Start')+'</button></div></div>'; })()+'<div class="sec"><span class="lbl">Truck photo</span></div>'+truckPhotoPanel(t)+truckBody(t); }
   const rx=rsOn(t.id);
   if(rx) return tabHead('Restock')+'<p class="hint" style="margin:0 0 12px">Find what you used: search for it, or open the compartment and bag. Tap <b>+ Restock</b> on each item.</p>'+truckBody(t)+rsBasket(rx);
-  return tabHead('Rig check')+checkCard(t.id)+truckBody(t)+unitSheet();
+  return truckPage(t);
 }
 function restockHub(){
   const t=truck(V.tid); if(!t) return homeView();
   const rscard='<div class="card rscard"><div><b>Used supplies on a call?</b><br><span class="muted" style="font-size:15px">Pick just what you used. No full check.</span></div><button class="btn go" data-act="rsbegin">Restock after a call</button></div>';
-  return (V.backTo==='reports'?topbar('Restock · '+t.name,'Reports'):tabHead('Restock'))+rscard+'<div style="margin-top:18px">'+needsView(t)+'</div>'+unitSheet();
+  return (V.backTo==='reports'?topbar('Restock · '+t.name,'Reports'):topbar('Restock · '+t.name,t.name))+rscard+'<div style="margin-top:18px">'+needsView(t)+'</div>'+unitSheet();
 }
 function historyPage(){
   const t=truck(V.tid); if(!t) return homeView();
+  if(V.backTo==='tab') return tabHead('History')+historyView(t)+unitSheet();
   return topbar('History · '+t.name,V.backTo==='reports'?'Reports':'More')+historyView(t);
 }
 function nodeThumb(n){ return n.photo?thumbOf(n.photo.file):''; }
@@ -1297,7 +1362,8 @@ function itemRow(it,cur,editing){
     ctl='<div class="ctl"><div class="tri" role="group" aria-label="'+esc(it.name)+'"><button class="pass" data-act="res" data-v="pass" data-n="'+esc(it.id)+'" aria-pressed="'+(r==='pass')+'">Pass</button><button class="fail" data-act="res" data-v="fail" data-n="'+esc(it.id)+'" aria-pressed="'+(r==='fail')+'">Fail</button><button class="none" data-act="res" data-v="" data-n="'+esc(it.id)+'" aria-pressed="'+(!r)+'">Not checked</button></div>'+
       (r==='fail'&&it.type==='count'?'<div class="have"><span>How many are there?</span><div class="step"><button data-act="have" data-d="-1" data-n="'+esc(it.id)+'" aria-label="One less">−</button><output>'+((cur.have&&cur.have[it.id])||0)+'</output><button data-act="have" data-d="1" data-n="'+esc(it.id)+'" aria-label="One more">+</button></div><span class="muted">of '+(+it.par||0)+' · need '+needOf(it,cur)+'</span></div>':'')+'</div>';
   }
-  return '<div class="item st-'+st+'" id="it-'+esc(it.id)+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':ico('item'))+'</span><div style="min-width:0">'+nodeNameHTML(it)+'<small>'+meta+(it.critical?' · <span class="c">Critical</span>':'')+'</small></div>'+kitList+ctl+'</div>';
+  const lk=!(V.screen==='node'&&V.nid===it.id); const opn=lk?' data-act="itemopen" data-n="'+esc(it.id)+'"':'';
+  return '<div class="item st-'+st+'" id="it-'+esc(it.id)+'"><'+(lk?'button':'span')+' class="rt'+(lk?' ilink':'')+'"'+opn+(lk?' aria-label="Open '+esc(it.name)+'"':'')+'>'+(th?'<img src="'+esc(th)+'" alt="">':ico('item'))+'</'+(lk?'button':'span')+'><div style="min-width:0">'+(lk?'<button class="iname"'+opn+'>'+nodeNameHTML(it)+'</button>':nodeNameHTML(it))+'<small>'+meta+(it.critical?' · <span class="c">Critical</span>':'')+'</small></div>'+kitList+ctl+'</div>';
 }
 function rsItemRow(it,x){
   const th=nodeThumb(it); const q=(x.items||{})[it.id]||0;
@@ -1405,7 +1471,7 @@ function deleteNode(id){ const n=node(id); if(!n) return; const all=[n].concat(d
   if(n.parent){ const p=node(n.parent); if(p&&(p.spots||[]).some(s=>s.node===id)){ p.spots=p.spots.map(s=>s.node===id?Object.assign({},s,{node:''}):s); const o=clone(p); delete o.id; ops.push(['nodes/'+p.id,o]); } }
   persistMany(ops); }
 const A={
-  truck:b=>{ go('truck',{tid:b.dataset.t,q:'',tab:'truck'}); return false; },
+  truck:b=>{ V.unit=b.dataset.t; ls.set('rc3-unit',V.unit); V.startOpen=null; go('truck',{tid:b.dataset.t,q:'',tab:'truck'}); return false; },
   manage:()=>{ go('trucks'); return false; },
   pickunit:b=>{ V.unit=b.dataset.t; ls.set('rc3-unit',V.unit); },
   hcheck:()=>{ const u=homeUnit(); if(!u) return false; go('truck',{tid:u.id,q:'',tab:'truck'}); return false; },
@@ -1469,6 +1535,12 @@ const A={
   tab_check:()=>{ const u=homeUnit(); V.setup=false; SS.set('rc3-setup',null); V.backTo=''; if(!u){ go('home'); return false; } go('truck',{tid:u.id,q:'',tab:'truck'}); return false; },
   tab_restock:()=>{ const u=homeUnit(); V.setup=false; SS.set('rc3-setup',null); V.backTo=''; if(!u){ go('home'); return false; } if(RS()&&RS().tid===u.id){ go('truck',{tid:u.id,q:''}); return false; } go('restock',{tid:u.id,q:''}); return false; },
   tab_setup:()=>{ if(!isAdmin()) return false; const u=homeUnit(); V.setup=true; V.setupBy=me(); touchSetup(); V.backTo=''; if(u) go('truck',{tid:u.id,q:'',tab:'truck'}); else go('home'); return false; },
+  tab_history:()=>{ const u=homeUnit(); V.setup=false; SS.set('rc3-setup',null); V.backTo='tab'; if(!u){ go('home'); return false; } go('history',{tid:u.id}); return false; },
+  tstart:()=>{ V.startOpen=V.tid; },
+  tstartx:()=>{ V.startOpen=null; },
+  trestock:()=>{ V.unit=V.tid; ls.set('rc3-unit',V.unit); V.backTo='truck'; if(RS()&&RS().tid===V.tid){ go('truck',{tid:V.tid,q:''}); return false; } go('restock',{tid:V.tid,q:''}); return false; },
+  itemopen:b=>{ const n=node(b.dataset.n); if(!n) return false; Object.assign(V,{screen:'node',nid:n.id,tid:n.truck,edit:false,arm:null,spotSel:null}); render(); window.scrollTo(0,0); return false; },
+  tspotdel:b=>{ const tr=truck(V.tid); if(!tr) return; const o=clone(tr); delete o.id; o.spots=(o.spots||[]).filter(x=>x.id!==b.dataset.s); persist('trucks/'+tr.id,o); logChange(tr.id,'Deleted a box on the truck photo'); V.spotSel=null; },
   tab_more:()=>{ V.kitEdit=null; V.setup=false; SS.set('rc3-setup',null); V.backTo=''; go('more'); return false; },
   unitsheet:()=>{ V.unitSheet=true; },
   unitsheetx:()=>{ V.unitSheet=false; },
@@ -1544,7 +1616,7 @@ const A={
     else { const k=checksOf(x.tid)[0]; if(k){ const rc=clone(k); const kid=rc.id; delete rc.id; let ch=false; (rc.failed||[]).forEach(f=>{ const hit=items.find(it=>it.node===f.node); if(hit&&!f.restocked){ f.restocked=true; ch=true; rc.restocked=(rc.restocked||[]).concat([{node:f.node,name:f.name,path:f.path,qty:hit.qty,t:now,by,run:x.run||''}]); } }); if(ch) persist('checks/'+kid,rc); } }
     setRS(null); toast('Restock saved: '+items.reduce((a,b)=>a+b.qty,0)+' items'); go('truck',{tid:x.tid,tab:'history'}); return false; },
   setme:b=>{ setMe(b.dataset.v); toast('This phone is now '+b.dataset.v); },
-  back:()=>{ const s=V.screen; if(s==='kits'){ if(V.kitEdit&&!(V.kitBack==='node'&&V.kitNid)){ V.kitEdit=null; V.kitQ=''; render(); return false; } V.kitEdit=null; V.kitQ=''; if(V.kitBack==='node'&&V.kitNid){ V.kitBack=''; openNode(V.kitNid); return false; } V.kitBack=''; V.setup=false; SS.set('rc3-setup',null); go('more'); return false; } if(s==='bls'){ blsLog(); V.blsEdit=false; } if(s==='reqpick'){ openNode(V.nid); return false; } if(s==='reqlink'){ const n=node(V.linkId); V.linkId=null; if(n) openNode(n.id); else go('truck'); return false; } if(s==='reqtruck'){ V.placeFor=null; V.aliasFor=null; go('truck'); return false; } if(['log','crew','restock','history','bls'].includes(s)&&V.backTo==='reports'){ V.backTo=''; go('reports'); return false; } if(['reports','history','bls','crew','log','access'].includes(s)||(s==='trucks'&&V.fromMore)){ V.backTo=''; V.fromMore=false; if(s==='trucks'||s==='access'){ V.setup=false; } go('more'); return false; } if(['pin','roster','trucks','gate','restock'].includes(s)){ V.backTo=''; go('home'); return false; } if(s==='rsstart'){ go('restock'); return false; } if(s==='rsreview'){ go('truck'); return false; } if(s==='node'){ const n=node(V.nid); if(n&&n.parent) openNode(n.parent); else go('truck',{tid:n?n.truck:V.tid}); } else if(s==='move'){ V.moveId=null; V.screen=V.moveFrom||'truck'; render(); } else if(s==='addcomp') go('truck'); else go('home',{q:''}); return false; },
+  back:()=>{ const s=V.screen; if(s==='restock'&&V.backTo!=='reports'){ V.backTo=''; go('truck',{tid:V.tid,q:''}); return false; } if(s==='kits'){ if(V.kitEdit&&!(V.kitBack==='node'&&V.kitNid)){ V.kitEdit=null; V.kitQ=''; render(); return false; } V.kitEdit=null; V.kitQ=''; if(V.kitBack==='node'&&V.kitNid){ V.kitBack=''; openNode(V.kitNid); return false; } V.kitBack=''; V.setup=false; SS.set('rc3-setup',null); go('more'); return false; } if(s==='bls'){ blsLog(); V.blsEdit=false; } if(s==='reqpick'){ openNode(V.nid); return false; } if(s==='reqlink'){ const n=node(V.linkId); V.linkId=null; if(n) openNode(n.id); else go('truck'); return false; } if(s==='reqtruck'){ V.placeFor=null; V.aliasFor=null; go('truck'); return false; } if(['log','crew','restock','history','bls'].includes(s)&&V.backTo==='reports'){ V.backTo=''; go('reports'); return false; } if(['reports','history','bls','crew','log','access'].includes(s)||(s==='trucks'&&V.fromMore)){ V.backTo=''; V.fromMore=false; if(s==='trucks'||s==='access'){ V.setup=false; } go('more'); return false; } if(['pin','roster','trucks','gate','restock'].includes(s)){ V.backTo=''; go('home'); return false; } if(s==='rsstart'){ go('restock'); return false; } if(s==='rsreview'){ go('truck'); return false; } if(s==='node'){ const n=node(V.nid); if(n&&n.parent) openNode(n.parent); else go('truck',{tid:n?n.truck:V.tid}); } else if(s==='move'){ V.moveId=null; V.screen=V.moveFrom||'truck'; render(); } else if(s==='addcomp') go('truck'); else go('home',{q:''}); return false; },
   open:b=>{ openNode(b.dataset.n); return false; },
   tab:b=>{ V.tab=b.dataset.v; V.finishArm=false; },
   clearq:()=>{ V.q=''; render(); const el=document.getElementById('q'); if(el) el.focus(); return false; },
@@ -1612,7 +1684,7 @@ const A={
   hideinstall:()=>{ ls.set('rc3-hideinstall',true); }
 };
 const ARMED=['kitrem','kitdel','plocdel','customdel','del','discard','tdel','photodel','rscancel','accremove','accrevoke','signout'];
-const SETUP_ONLY=['kitcreate','kitnew','kitadditem','kitaddown','kitrem','kitdel','kitplace','quickadd','quickown','placefor','plocadd','plocdel','placeskip','aliasedit','aliassave','customadd','customdel','reqpick','reqadd','reqlink','reqlinkset','reqtruck','addcomp','savecomp','addchild','up','del','move','moveto','photo','photodel','spotsel','spotdel','spotnew','tmove','tdel','tadd','manage','pinpage','savepin','rosterpage','rosteradd','rosterdel'];
+const SETUP_ONLY=['kitcreate','kitnew','kitadditem','kitaddown','kitrem','kitdel','kitplace','quickadd','quickown','placefor','plocadd','plocdel','placeskip','aliasedit','aliassave','customadd','customdel','reqpick','reqadd','reqlink','reqlinkset','reqtruck','addcomp','savecomp','addchild','up','del','move','moveto','photo','photodel','spotsel','spotdel','spotnew','tspotdel','tmove','tdel','tadd','manage','pinpage','savepin','rosterpage','rosteradd','rosterdel'];
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
   const act=b.dataset.act; if(!ARMED.includes(act)&&act!=='rosterdel') V.arm=null; touchSetup();
@@ -1624,6 +1696,7 @@ document.addEventListener('input',e=>{ if(e.target.dataset.inp==='q'){ V.q=e.tar
 document.addEventListener('change',e=>{ if(e.target.id==='gname'){ const nw=document.getElementById('gnew'); if(nw) nw.hidden=e.target.value!=='__new'; return; }
   const t=e.target,k=t.dataset.chg; if(!k) return; if(k==='kitname'||k==='kitqty'){ if(!isAdmin()) return; const L=clone(kitDefs()); const kd=L.find(x=>x.id===t.dataset.k); if(!kd) return; if(k==='kitname'){ const v=t.value.trim(); if(v&&v!==kd.name){ logChange('','Renamed kit "'+kd.name+'" to "'+v+'"'); kd.name=v; allNodes().filter(n=>n.kit===kd.id).forEach(n=>{ n.name=v; saveNode(n); }); } } else { const c=kd.contents.find(x=>x.r===t.dataset.r); const v=Math.max(1,parseInt(t.value)||1); if(c&&c.q!==v){ c.q=v; logChange('','Kit "'+kd.name+'": '+((reqById(c.r)||{}).official||'item')+' now '+v+' per kit'); } } persist('meta/kits',{items:L}); render(); return; } if(k==='bls'){ if(isAdmin()){ blsSet(t.dataset.t,t.dataset.r,t.value.trim()); } return; } if(k==='rsrun'){ const x=RS(); if(x){ x.run=t.value.trim(); setRS(x); } return; } if(!V.setup){ render(); return; } touchSetup();
   if(k==='tname'){ const tr=truck(t.dataset.t); if(tr){ const o=clone(tr); delete o.id; o.name=t.value.trim()||tr.name; if(o.name!==tr.name){ persist('trucks/'+tr.id,o); logChange(tr.id,'Renamed truck '+tr.name+' to '+o.name); } } render(); return; }
+  if(k==='tspotnode'){ const tr=truck(t.dataset.t); if(tr){ const o=clone(tr); delete o.id; o.spots=(o.spots||[]).map(x=>x.id===t.dataset.s?Object.assign({},x,{node:t.value}):x); persist('trucks/'+tr.id,o); if(t.value){ const kk=node(t.value); logChange(tr.id,'Linked a box on the truck photo to "'+(kk?kk.name:'')+'"'); V.spotSel=null; } } render(); return; }
   if(k==='spotnode'){ const n=node(V.nid); n.spots=(n.spots||[]).map(s=>s.id===t.dataset.s?Object.assign({},s,{node:t.value}):s); saveNode(n); if(t.value){ const kk=node(t.value); logChange(n.truck,'Linked a box on the photo of '+fullPath(n.id)+' to "'+(kk?kk.name:'')+'"'); V.spotSel=null; } render(); return; }
   const n=node(t.dataset.n); if(!n) return; const before=clone(n); const where=fullPath(n.id);
   if(k==='name') n.name=t.value.trim()||n.name;
@@ -1666,6 +1739,7 @@ document.addEventListener('pointermove',e=>{ if(!drag) return; e.preventDefault(
 document.addEventListener('pointerup',()=>{ if(!drag) return; const d=drag; drag=null; if(d.x1==null){ d.el.remove(); return; }
   const r1=n=>Math.round(n*1000)/10; const x=Math.min(d.x0,d.x1),y=Math.min(d.y0,d.y1),w=Math.abs(d.x1-d.x0),h=Math.abs(d.y1-d.y0);
   if(w<0.03||h<0.03){ d.el.remove(); toast('Drag a little farther to make a box.'); return; }
+  if(d.pv.dataset.t){ const tr=truck(d.pv.dataset.t); if(!tr){ d.el.remove(); return; } const o=clone(tr); delete o.id; const sid='s'+uid(); o.spots=(o.spots||[]).concat([{id:sid,node:'',x:r1(x),y:r1(y),w:r1(w),h:r1(h)}]); persist('trucks/'+tr.id,o); V.spotSel=sid; render(); const tp=document.querySelector('.spotpanel'); if(tp) tp.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
   const n=node(d.pv.dataset.n); if(!n){ d.el.remove(); return; } const id='s'+uid(); n.spots=(n.spots||[]).concat([{id,node:'',x:r1(x),y:r1(y),w:r1(w),h:r1(h)}]); saveNode(n); V.spotSel=id; render();
   const panel=document.querySelector('.spotpanel'); if(panel) panel.scrollIntoView({block:'nearest',behavior:'smooth'}); });
 document.addEventListener('pointercancel',()=>{ if(drag){ drag.el.remove(); drag=null; } });
