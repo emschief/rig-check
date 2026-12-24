@@ -265,23 +265,9 @@ details.hist ul{margin:0;padding-left:20px}
 .devs div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:6px}
 .whoami{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
 .whoami button{border:0;background:none;color:var(--accent);font-weight:700;padding:6px}
-.rsband{position:sticky;top:0;z-index:20;margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding:10px max(14px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px));
   background:repeating-linear-gradient(135deg,#0B7A6E 0 16px,#096B60 16px 32px);color:#fff;display:flex;align-items:center;gap:10px;font-weight:700}
-.rsband .t{flex:1;min-width:0;line-height:1.2}
-.rsband .t b{font-family:var(--f-display);font-size:22px;letter-spacing:.06em;display:block}
-.rsband .t small{font-weight:400}
-.rsband button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #fff;background:rgba(0,0,0,.18);color:#fff;font-weight:700}
 .basket{position:sticky;bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px calc(-1 * max(14px,env(safe-area-inset-left,0px))) 0;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:3px solid #0B7A6E;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
 .basket .btn{min-height:54px}
-.rscard{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-left:6px solid #0B7A6E;margin-bottom:12px}
-.rscard .btn{background:#0B7A6E;border-color:#0B7A6E;color:#fff}
-.rsrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-left:8px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px}
-.rsrow.on{border-left-color:#0B7A6E}
-.rsrow .rt{width:52px;height:52px}
-.rsrow b{display:block;font-size:18px}
-.rsrow small{color:var(--muted)}
-@media (max-width:420px){.rsrow{grid-template-columns:52px minmax(0,1fr)}.rsrow>.rsc{grid-column:1 / -1;justify-self:end}}
-.btn.rsadd{background:#0B7A6E;border-color:#0B7A6E;color:#fff}
 .picked{color:#0B7A6E;font-weight:700}
 details.hist.rs{border-left-color:#0B7A6E}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -463,13 +449,12 @@ html{-webkit-text-size-adjust:100%}
 @media (prefers-color-scheme: dark){:root{--sh1:0 1px 2px rgba(0,0,0,.45);--sh2:0 2px 6px rgba(0,0,0,.4),0 20px 44px -18px rgba(0,0,0,.8);--navy1:#0A1424;--navy2:#17305A;--line2:rgba(255,255,255,.07);--indigo:#8D98F0;--teal:#2FB3A3}}
 body{background:radial-gradient(1200px 520px at 50% -180px,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--bg);background-repeat:no-repeat}
 h1{letter-spacing:.005em}
-.card,.person,.repcard,.placed,.pcard,.blswrap,.mlist,.reqrow,.urow,.qbtn,.kid,.item,.rsrow,.need,.erow,.hist,.ccard,.tcard,.step,.blssum div{box-shadow:var(--sh1);border-color:var(--line2)}
+.card,.person,.repcard,.placed,.pcard,.blswrap,.mlist,.reqrow,.urow,.qbtn,.kid,.item,.need,.erow,.hist,.ccard,.tcard,.step,.blssum div{box-shadow:var(--sh1);border-color:var(--line2)}
 .card{border-radius:20px}
 .btn{border-radius:14px;border-color:var(--line2);box-shadow:0 1px 2px rgba(16,30,58,.06);transition:transform .08s ease,box-shadow .15s ease}
 .btn:active,.qbtn:active,.urow:active,.kpi:active,.htile:active,.kid:active,.ccard:active{transform:scale(.98)}
 .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));box-shadow:0 8px 18px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
 .btn.go{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 85%,#fff),var(--ok));box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ok) 90%,transparent)}
-.btn.rsadd{background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 85%,#fff),var(--teal));box-shadow:0 10px 22px -12px color-mix(in srgb,var(--teal) 90%,transparent)}
 .inp,.sinp,.field input,.field select{border-color:var(--line2);background:color-mix(in srgb,var(--bg) 70%,var(--panel))}
 .inp:focus,.sinp:focus,.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
 .search input{box-shadow:var(--sh1);border-color:var(--line2)!important}
@@ -553,7 +538,6 @@ h1{letter-spacing:.005em}
 .tacts .bigbtn svg{width:24px;height:24px}
 .tacts .bigbtn small{font-size:15px;font-weight:600;opacity:.9}
 .tpill{font-size:15px;vertical-align:middle}
-.btn.rsb{background:#0B7A6E;border-color:#0B7A6E;color:#fff}
 .tlast{font-size:15px;text-align:center}
 .tsetup{color:#E8590C;margin-top:6px}
 .tsetup svg{width:20px;height:20px}
@@ -563,6 +547,15 @@ h1{letter-spacing:.005em}
 .haveflag{display:inline-block;justify-self:start;font-size:14px;font-weight:700;color:#B45309}
 @media (prefers-color-scheme: dark){.haveflag{color:#FBBF24}}
 .haveflag.ok{color:var(--muted)}
+#printrep{display:none}
+.card .credit>div{grid-template-columns:minmax(0,1fr) 90px 70px}
+.monthcard{padding:6px 0;min-width:0}
+.monthwrap{overflow-x:auto}
+.monthwrap table{border-collapse:collapse;width:100%;font-size:15px}
+.monthwrap th,.monthwrap td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.monthwrap th:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}
+.monthwrap thead th{font-size:13px;color:var(--muted)}
+@media print{body{background:#fff!important;color:#000!important;padding:0!important}body>*:not(#printrep){display:none!important}#printrep{display:block;font-family:sans-serif;color:#000}@page{size:landscape;margin:12mm}#printrep h1{font-size:22px;margin:0 0 4px}#printrep table{border-collapse:collapse;width:100%;font-size:12px}#printrep th,#printrep td{border:1px solid #666;padding:4px 6px;text-align:left}}
 </style>
 </head><body>
 <div class="wrap" id="app"><div class="loading">Loading trucks…</div></div>
@@ -702,7 +695,7 @@ function needOf(it,cur){ if(it.type==='count'){ const have=cur&&cur.have&&cur.ha
 function truckState(tid){
   const cur=curOf(tid); if(cur){ const s=stats(truckItems(tid),cur); return {st:'prog',text:'Check in progress · '+(s.pass+s.fail)+' of '+s.total+(cur.crew?' · '+crewText(cur.crew):'')}; }
   const last=checksOf(tid)[0];
-  if(last&&dayKey(new Date(last.ts))===dayKey()){ const open=(last.failed||[]).filter(f=>!f.restocked).length; return {st:open?'short':'ok',text:'Checked today '+fmtT(last.ts)+(last.crew?' · '+crewText(last.crew):'')+(open?' · '+open+' needed':'')}; }
+  if(last&&dayKey(new Date(last.ts))===dayKey()){ const open=(last.failed||[]).filter(f=>!f.restocked).length; return {st:open?'short':'ok',text:'Checked today '+fmtT(last.ts)+(last.crew?' · '+crewText(last.crew):'')+(open?' · '+open+' missing':'')}; }
   return {st:'idle',text:last?'Not checked today · last '+fmtDT(last.ts):'Not checked yet'};
 }
 
@@ -807,15 +800,6 @@ const SS={ get(k){ try{ return JSON.parse(sessionStorage.getItem(k)||'null'); }c
 function touchSetup(){ if(V.setup) SS.set('rc3-setup',{by:V.setupBy,until:Date.now()+30*60000}); }
 setInterval(()=>{ const st=SS.get('rc3-setup'); if(V.setup&&(!st||st.until<Date.now())){ V.setup=false; toast('Setup mode closed after 30 minutes.'); go('home'); } },60000);
 const me=()=>{ const w=who(); return w?w.name:''; };
-const RS=()=>ls.get('rc3-restock',null);
-const setRS=v=>ls.set('rc3-restock',v);
-const rsOn=tid=>{ const x=RS(); return (!V.setup&&x&&tid&&x.tid===tid)?x:null; };
-const rsCount=x=>Object.values(x.items||{}).reduce((a,b)=>a+b,0);
-const restocksOf=tid=>memo('rs:'+tid,()=>list('restocks/').filter(k=>k.truck===tid).sort((a,b)=>b.ts-a.ts));
-function rsBand(x){ return '<div class="rsband" role="status"><span class="t"><b>RESTOCK AFTER A CALL</b><small>Started '+fmtT(x.started)+' · '+esc(crewText(x.crew))+'</small></span><button data-act="rscancel">'+(V.arm==='rscancel'?'Tap again to cancel':'Cancel')+'</button></div>'; }
-function rsBasket(x){ const n=Object.keys(x.items||{}).length; return '<div class="basket"><span><b>'+n+' item'+(n===1?'':'s')+'</b>'+(n?' · '+rsCount(x)+' total':'<br><small class="muted">Tap + on what you used</small>')+'</span><button class="btn go" data-act="rsreview" '+(n?'':'disabled')+'>Review &amp; save</button></div>'; }
-function rsStep(id,x){ const q=(x.items||{})[id]||0; return q?'<div class="step"><button data-act="rsdec" data-n="'+esc(id)+'" aria-label="One less">−</button><output>'+q+'</output><button data-act="rsinc" data-n="'+esc(id)+'" aria-label="One more">+</button></div>':'<button class="btn small rsadd" data-act="rsinc" data-n="'+esc(id)+'">+ Restock</button>'; }
-const rsPickedUnder=(id,x)=>itemsUnder(id).reduce((a,it)=>a+((x.items||{})[it.id]||0),0);
 const setMe=n=>{ if(LOCAL) ls.set('rc3-me',n); };
 const roster=()=>((V.people&&V.people.length?V.people:((D['meta/crew']&&D['meta/crew'].names)||[]))).slice().sort((a,b)=>a.localeCompare(b));
 async function loadPeople(){ try{ const L=LOCAL?((D['meta/crew']&&D['meta/crew'].names)||[]):await call('people'); if(Array.isArray(L)){ V.people=L; render(); } }catch(e){} }
@@ -828,7 +812,7 @@ function logChange(tid,text,by){ const t=tid?truck(tid):null; persist('log/'+Dat
 function go(screen,extra){ Object.assign(V,{screen,edit:false,arm:null,finishArm:false,spotSel:null},extra||{}); render(); window.scrollTo(0,0); }
 
 /* ---------- screens ---------- */
-function setupBand(){ if(!V.setup){ const x=rsOn(V.tid); if(x&&['truck','node','rsreview'].includes(V.screen)) return rsBand(x); } return V.setup?'<div class="setupband" role="status"><span class="t"><b>TRUCK SETUP</b><small>Changes here change the truck for everyone · '+esc(V.setupBy)+'</small></span><button data-act="exitsetup">Exit setup</button></div>':''; }
+function setupBand(){ return V.setup?'<div class="setupband" role="status"><span class="t"><b>TRUCK SETUP</b><small>Changes here change the truck for everyone · '+esc(V.setupBy)+'</small></span><button data-act="exitsetup">Exit setup</button></div>':''; }
 function topbar(title,backLabel,right,code,crumbs){
   if(backLabel==='Home'&&['reports','bls','crew','log','access','history'].includes(V.screen)) backLabel='More';
   const net='<span class="netnote'+(online?'':' off')+'">'+(online?(Object.keys(Q).length?'Saving…':''):'Offline · will sync')+'</span>';
@@ -850,8 +834,7 @@ function homeView(){
   return homeList(); return '<div class="whoami">Signed in as <b>'+esc(me())+'</b>'+(who()&&who().role!=='crew'?' ('+who().role+')':'')+' · <button data-act="signout">'+(V.arm==='signout'?'Tap again to sign out':'Sign out')+'</button></div>';
 }
 function ago(ts){ const m=Math.round((Date.now()-ts)/60000); if(m<60) return m<2?'just now':m+' min ago'; const h=Math.round(m/60); if(h<24) return h+' hr ago'; const d=Math.round(h/24); return d===1?'yesterday':d+' days ago'; }
-function tabNow(){ const sc=V.screen; if(V.setup) return 'setup'; if(sc==='home') return 'home'; if(sc==='history') return V.backTo==='tab'?'history':'more'; if(['truck','node','move','restock','rsstart','rsreview'].includes(sc)) return 'home';
-  if(['restock','rsstart','rsreview'].includes(sc)) return 'restock'; if((sc==='truck'||sc==='node')&&rsOn(V.tid)) return 'restock';
+function tabNow(){ const sc=V.screen; if(V.setup) return 'setup'; if(sc==='home') return 'home'; if(sc==='history') return V.backTo==='tab'?'history':'more'; if(sc==='crew'&&V.backTo==='hist') return V.histFrom==='tab'?'history':'more'; if(['truck','node','move','restock'].includes(sc)) return 'home';
   if(sc==='truck'||sc==='node'||sc==='move') return 'check'; return 'more'; }
 function tabBar(){ const cur=tabNow(); const u=homeUnit(); const open=u?needsList(u.id).filter(x=>!x.done).length:0;
   const b=(id,icon,label,cls,badge)=>'<button class="'+(cls||'')+'" data-act="tab_'+id+'" aria-current="'+(cur===id?'page':'false')+'">'+ico(icon)+'<span>'+label+'</span>'+(badge?'<span class="dotb">'+badge+'</span>':'')+'</button>';
@@ -864,7 +847,7 @@ function moreView(){ const adm=isAdmin(); const w=who();
   const row=(act,icon,title,sub,cls)=>'<button class="'+(cls||'')+'" data-act="'+act+'"><span class="ti">'+ico(icon)+'</span><span>'+title+(sub?'<small>'+sub+'</small>':'')+'</span><span class="chev">›</span></button>';
   const u=homeUnit();
   return '<header class="thead"><h1>More</h1></header><div class="stack" style="max-width:640px">'+installCard()+
-    '<div class="mlist">'+row('hhistory','clock','History',u?'Checks and restocks on '+esc(u.name):'')+row('hbls','box','Required equipment','BLS / IALS list vs on board')+row('hreports','chart','Reports','All units at a glance')+row('repcrew','people','Crew credit','Who did checks and restocks')+'</div>'+
+    '<div class="mlist">'+row('hhistory','clock','History',u?'Rig checks on '+esc(u.name):'')+row('hbls','box','Required equipment','BLS / IALS list vs on board')+row('hreports','chart','Reports','All units at a glance')+row('repcrew','people','Crew credit','Who did rig checks')+'</div>'+
     (adm?'<div class="lbl" style="margin-top:6px">Supervisor</div><div class="mlist">'+row('accesspage','people','People & access','Codes, roles, remove access','adm')+row('replog','log','Change log','Who changed what, and when','adm')+row('kitsmore','box','Kits','IV start kit and other kits','adm')+row('mtrucks','truck','Add or rename units','Trucks, photos and order','adm')+'</div>':'')+
     '<div class="mlist">'+row('signout','out',V.arm==='signout'?'Tap again to sign out':'Sign out',w?'Signed in as '+esc(w.name)+(w.role!=='crew'?' ('+w.role+')':''):'')+'</div></div>';
 }
@@ -873,8 +856,8 @@ function homeList(){
   const T=trucks(); const h=new Date().getHours(); const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const head='<header class="thead"><div><div class="hello">'+hi+(me()?', '+esc(me().split(' ')[0]):'')+'</div><h1>Which truck?</h1></div></header>';
   if(!T.length) return head+'<div class="card empty"><b>No units yet.</b><span class="muted">'+(isAdmin()?'Tap Setup below to add your first truck.':'A supervisor adds the trucks in Setup.')+'</span>'+(isAdmin()?'<button class="btn primary" data-act="mtrucks">Add a unit</button>':'')+'</div>';
-  return head+'<div class="tpicks">'+T.map(t=>{ const s=truckState(t.id); const ph=photosFor('truck:'+t.id)[0]; const rx=RS()&&RS().tid===t.id; const open=needsList(t.id).filter(x=>!x.done).length;
-    const st=rx?'prog':(s.st==='idle'&&open?'short':s.st); const line=rx?'Restock in progress':(s.st==='idle'&&open?s.text+' · '+open+' needed':s.text);
+  return head+'<div class="tpicks">'+T.map(t=>{ const s=truckState(t.id); const ph=photosFor('truck:'+t.id)[0]; const open=needsList(t.id).filter(x=>!x.done).length;
+    const st=s.st==='idle'&&open?'short':s.st; const line=s.st==='idle'&&open?s.text+' · '+open+' missing':s.text;
     return '<button class="tpick st-'+st+'" data-act="truck" data-t="'+esc(t.id)+'"><span class="tph">'+(ph?'<img src="'+esc(legacyThumb(ph))+'" alt="">':truckArt(t.name))+'</span><span class="tm"><b>'+esc(t.name)+'</b><small><i class="dot"></i>'+esc(line)+'</small></span><span class="chev">›</span></button>'; }).join('')+'</div>';
 }
 function truckPhotoPanel(t){
@@ -897,54 +880,20 @@ function truckPhotoPanel(t){
 }
 function truckPage(t){
   const s=truckState(t.id); const cur=curOf(t.id); const open=needsList(t.id).filter(x=>!x.done).length; const last=checksOf(t.id)[0];
-  const pst=cur?'prog':open?'short':s.st; const ptxt=cur?'Check in progress':open?open+' needed':s.st==='ok'?'Checked today':last?'Not checked today':'Never checked';
+  const pst=cur?'prog':open?'short':s.st; const ptxt=cur?'Check in progress':open?open+' missing':s.st==='ok'?'Checked today':last?'Not checked today':'Never checked';
   const top=topbar(t.name,'All trucks').replace(/<\/h1><\/header>$/,' <span class="pill st-'+pst+' tpill">'+esc(ptxt)+'</span></h1></header>');
-  const rsBtn='<button class="btn bigbtn rsb" data-act="trestock">'+ico('plusbox')+' Restock'+(open?' <small>'+open+' needed</small>':'')+'</button>';
+  const missBtn=open?'<button class="btn bigbtn" data-act="tneeds">'+ico('plusbox')+' Missing items <small>'+open+'</small></button>':'';
   let acts;
-  if(cur||V.startOpen===t.id) acts=checkCard(t.id)+(cur?'':'<button class="btn wide" data-act="tstartx" style="margin-top:8px">Cancel</button>')+'<div class="tacts one">'+rsBtn+'</div>';
-  else acts='<div class="tacts"><button class="btn go bigbtn" data-act="tstart">'+ico('clip')+' Start rig check</button>'+rsBtn+'</div>'+(last?'<div class="muted tlast">Last check '+esc(fmtDT(last.ts))+(last.crew&&crewArr(last.crew).length?' by '+esc(crewText(last.crew)):'')+'</div>':'');
+  if(cur||V.startOpen===t.id) acts=checkCard(t.id)+(cur?'':'<button class="btn wide" data-act="tstartx" style="margin-top:8px">Cancel</button>')+(missBtn?'<div class="tacts one">'+missBtn+'</div>':'');
+  else acts='<div class="tacts'+(open?'':' one')+'"><button class="btn go bigbtn" data-act="tstart">'+ico('clip')+' Start rig check</button>'+missBtn+'</div>'+(last?'<div class="muted tlast">Last check '+esc(fmtDT(last.ts))+(last.crew&&crewArr(last.crew).length?' by '+esc(crewText(last.crew)):'')+'</div>':'');
   const adm=isAdmin()?'<button class="btn wide tsetup" data-act="tab_setup">'+ico('gear')+' Truck setup</button>':'';
   return top+'<div class="tpage">'+truckPhotoPanel(t)+acts+'<div class="sec"><span class="lbl">What\'s on '+esc(t.name)+'</span></div>'+truckBody(t)+adm+'</div>';
-}
-function homeDash(){
-  const u=homeUnit(); const h=new Date().getHours(); const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-  const head='<header class="thead"><div><div class="hello">'+hi+(me()?', '+esc(me().split(' ')[0]):'')+'</div><h1>Rig Check</h1></div>'+(trucks().length>1?unitChip():'')+'</header>';
-  if(!u) return head+'<div class="card empty"><b>No units yet.</b><span class="muted">'+(isAdmin()?'Tap Setup below to add your first truck.':'A supervisor adds the trucks in Setup.')+'</span>'+(isAdmin()?'<button class="btn primary" data-act="mtrucks">Add a unit</button>':'')+'</div>'+unitSheet();
-  const s=truckState(u.id); const ph=photosFor('truck:'+u.id)[0]; const cur=curOf(u.id); const last=checksOf(u.id)[0]; const rx=RS()&&RS().tid===u.id?RS():null;
-  const open=needsList(u.id).filter(x=>!x.done).length; const bt=blsTally(u.id);
-  let main;
-  if(rx) main='<button class="btn wide bigbtn rsadd" data-act="hrestock">Continue restock <small>'+Object.keys(rx.items||{}).length+' picked</small></button>';
-  else if(cur){ const st=stats(truckItems(u.id),cur); main='<button class="btn go wide bigbtn" data-act="hcheck">Continue rig check <small>'+(st.pass+st.fail)+' of '+st.total+'</small></button>'; }
-  else main='<button class="btn go wide bigbtn" data-act="hcheck">'+ico('clip')+' Start rig check</button>';
-  const hero='<section class="hero st-'+s.st+'"><div class="top"><div class="art">'+(ph?'<img src="'+esc(legacyThumb(ph))+'" alt="">':truckArt(u.name))+'</div><div><h2>'+esc(u.name)+'</h2><span class="status st-'+s.st+'"><i class="dot"></i>'+({prog:'Check in progress',ok:'Checked today · ready',short:'Checked today · items needed',idle:last?'Not checked today':'Never checked'}[s.st]||s.text)+'</span></div></div>'+main+
-    '<div class="kpis"><button class="kpi '+(open?'bad':'good')+'" data-act="hrestock"><b>'+open+'</b><span>Needed</span></button><button class="kpi '+(bt.sh?'bad':bt.no?'':'good')+'" data-act="hbls"><b>'+(bt.sh||(bt.no?'–':'0'))+'</b><span>'+(bt.sh?'Short on list':bt.no?'List not counted':'Nothing short')+'</span></button><button class="kpi" data-act="hhistory"><b style="font-size:17px;font-family:var(--f-body)">'+(last?ago(last.ts):'Never')+'</b><span>Last check</span></button></div></section>';
-  const quick='<div class="qrow" style="margin-top:12px">'+(rx?'':'<button class="qbtn rs" data-act="hrestock"><span class="ti">'+ico('plusbox')+'</span><span>Restock<small>After a call</small></span></button>')+'<button class="qbtn" data-act="hhistory"><span class="ti">'+ico('clock')+'</span><span>History<small>Checks and restocks</small></span></button>'+
-    (isAdmin()?(()=>{ const rq=blsAll().filter(x=>!x.opt); const dn=rq.filter(it=>reqPlacedQty(u.id,it)>=Math.max(1,it.req)).length; return dn<rq.length?'<button class="qbtn adm" data-act="tab_setup"><span class="ti">'+ico('gear')+'</span><span>Finish setup<small>'+dn+' of '+rq.length+' items placed</small></span></button>':''; })():'')+'</div>';
-  const T=trucks(); const all=T.length>1?'<div class="sec"><span class="lbl">All units</span></div><div class="ulist">'+T.map(t=>{ const ts=truckState(t.id); return '<button class="urow st-'+ts.st+(t.id===u.id?' on':'')+'" data-act="unitset" data-t="'+t.id+'"><i></i><span><b>'+esc(t.name)+'</b><small>'+esc(ts.text)+'</small></span><span class="chev">'+(t.id===u.id?'✓':'›')+'</span></button>'; }).join('')+'</div>':'';
-  return head+hero+quick+all+unitSheet();
 }
 function homePick(){
   const T=trucks(); const u=homeUnit();
   if(!T.length) return '<div class="card empty"><b>No units yet.</b><span class="muted">'+(isAdmin()?'Tap Unit edit below to add your trucks.':'A supervisor adds the trucks in Unit edit.')+'</span></div>';
   return '<p class="lbl" style="margin:4px 0 12px">'+(T.length>1?'Pick your unit':'Your unit')+'</p><div class="trucks pick">'+T.map(t=>{ const s=truckState(t.id); const ph=photosFor('truck:'+t.id)[0]; const on=u&&u.id===t.id;
     return '<button class="tcard'+(on?' sel':'')+'" data-act="pickunit" data-t="'+t.id+'" aria-pressed="'+on+'"><div class="pic">'+(ph?'<img src="'+esc(legacyThumb(ph))+'" alt="">':truckArt(t.name))+'</div><div class="meta"><span class="selmark">Selected</span><h2>'+esc(t.name)+'</h2><span class="status st-'+s.st+'"><i class="dot"></i>'+esc(s.text)+'</span></div></button>'; }).join('')+'</div>';
-}
-function homeTiles(){
-  const u=homeUnit(); const adm=isAdmin();
-  const tile=(act,icon,title,sub,cls)=>'<button class="htile '+(cls||'')+'" data-act="'+act+'"><span class="ti">'+ico(icon)+'</span><b>'+title+'</b><small>'+sub+'</small></button>';
-  let rc='',rs='',hi='';
-  if(u){ const cur=curOf(u.id); const last=checksOf(u.id)[0];
-    if(cur){ const st=stats(truckItems(u.id),cur); rc=tile('hcheck','clip','Rig check','In progress · '+(st.pass+st.fail)+'/'+st.total,'go'+(st.fail?' alert':'')); }
-    else rc=tile('hcheck','clip','Rig check',last?'Last: '+ago(last.ts):'No checks yet','go');
-    const rx=RS()&&RS().tid===u.id?RS():null; const open=needsList(u.id).filter(x=>!x.done).length;
-    rs=tile('hrestock','plusbox','Restock',rx?'Restock in progress · '+Object.keys(rx.items||{}).length+' item'+(Object.keys(rx.items||{}).length===1?'':'s'):open?open+' item'+(open===1?'':'s')+' needed':'After a call','rs'+(open&&!rx?' alert':''));
-    const n=checksOf(u.id).length+restocksOf(u.id).length;
-    hi=tile('hhistory','clock','History',n?n+' check'+(n===1?'':'s')+' and restocks':'Nothing yet'); }
-  const blsShort=trucks().reduce((a,t)=>a+blsTally(t.id).sh,0);
-  const tiles=[rc,rs,hi,tile('hreports','chart','Reports','All units · crew credit'),tile('hbls','box','BLS / IALS list',blsShort?blsShort+' short across units':'Required vs on board',blsShort?'alert':''),
-    adm?tile('hedit','wrench','Unit edit',u?'Set up '+esc(u.name):'Add units','adm'):'',
-    adm?tile('accesspage','people','People','Codes and access','adm'):''].join('');
-  return '<div class="homeh"><span class="lbl">'+(u?'What do you need on '+esc(u.name)+'?':'Menu')+'</span></div><div class="hometiles">'+tiles+'</div>';
 }
 const BLS_BUILTIN=[{"g":"Airway and suction","items":[["proto","Statewide EMS Protocols, current (digital OK if it stays in vehicle)",1,"yn"],["psuct","Portable suction unit (300 mmHg in 4 sec)",1],["scrig","Suction catheter, rigid, sterile",2],["sc6","Suction catheter 6 Fr, sterile",1],["sc8","Suction catheter 8 Fr, sterile",1],["sc10","Suction catheter 10 or 12 Fr, sterile",2],["sc14","Suction catheter 14 or 16 Fr, sterile",2],["opa0","OPA size 0",1],["opa1","OPA size 1",1],["opa2","OPA size 2",1],["opa3","OPA size 3",1],["opa4","OPA size 4",1],["opa5","OPA size 5",1],["npa16","NPA size 16",1],["npa24","NPA size 24",1],["npa26","NPA size 26",1],["npa32","NPA size 32",1],["npa34","NPA size 34",1],["lube","Lubricant, sterile water-soluble (2 cc+ tube)",2]]},{"g":"Oxygen and ventilation","items":[["o2wr","Non-sparking wrench / tank opener",1],["o2port","Portable O2, 300 L min. capacity, 500 PSI min.",1],["o2spare","Full spare O2 cylinder, 300 L",1],["o2sec","Portable O2 cylinders secured in vehicle",1,"yn"],["ncad","Nasal cannula, adult",1],["ncped","Nasal cannula, pediatric",1],["nrbad","High concentration mask, adult",1],["nrbped","High concentration mask, pediatric",1],["nrbinf","High concentration mask, infant",1],["humid","Humidifier bottle",1],["bvmad","BVM, adult (700 cc)",1],["bvmadm","BVM mask, adult",1],["bvmped","BVM, pediatric (450 cc)",1],["bvmch","BVM mask, child",1],["bvminf","BVM mask, infant",1],["bvmneo","BVM mask, neonatal",1]]},{"g":"Assessment","items":[["bpch","BP cuff, child",1],["bpad","BP cuff, adult",1],["bpth","BP cuff, thigh (large)",1],["stad","Stethoscope, adult",1],["stped","Stethoscope, pediatric (or double bell adult/peds)",1],["aed","AED (dual adult/peds OK)",1],["aedad","Defib pads, adult",1],["aedped","Defib pads, pediatric",1],["pen","Penlight",1],["therm","Thermometer, electronic, non-tympanic",1],["spo2","Pulse oximeter",1]]},{"g":"Bleeding, wounds and burns","items":[["multi","Multi-trauma dressing 10\" x 30\"",4],["occl","Occlusive dressing 3\" x 4\"",4],["g4x4","Sterile gauze pads 4\" x 4\"",25],["kerl","Soft self-adhering roller bandage (rolls)",6],["burn","Sterile burn sheet 4' x 4'",2],["tape","Adhesive tape, rolls (1 hypoallergenic)",4],["shear","Bandage shears",1],["tq","Commercial tactical tourniquet",2],["tri","Triangular bandage",8],["nss","Sterile water / normal saline (liters)",2]]},{"g":"Immobilization and moving","items":[["ked","Lateral c-spine device",1],["lsb","Long spine board",1],["ccs","Neck immobilizer, small (or multi-size)",1],["ccm","Neck immobilizer, medium (or multi-size)",1],["ccl","Neck immobilizer, large (or multi-size)",1],["ccp","Neck immobilizer, pediatric",1],["straps","Straps: 9' x5, OR spider + 9' x2, OR speed clips x4 + 9' x2",1,"yn"],["fold","Folding litter / collapsible device",1],["stair","Stair chair",1],["tsad","Traction splint, adult",1],["tsped","Traction splint, pediatric (or combination)",1],["spup","Upper extremity splint",2],["splo","Lower extremity splint",2],["pedtx","Pediatric safe transport device",1]]},{"g":"OB, comfort and linens","items":[["cold","Cold pack, chemical",4],["heat","Heat pack, chemical",4],["ob","Sterile OB kit",2],["bulb","Bulb syringe, sterile",1],["swad","Thermal blanket / silver swaddle / sterile foil",1],["pillow","Pillow",1],["blank","Blanket",2],["sheet","Sheet",4],["case","Pillow case",2],["towel","Towel",4],["tiss","Disposable tissues (box)",1],["emesis","Emesis container",1],["bedpan","Bedpan",1],["urinal","Urinal",1],["cups","Paper drinking cups, 3 oz",4],["jump","Emergency jump kit",1]]},{"g":"Medications and supplies","items":[["asa","Aspirin, oral",1,"yn"],["gluc","Instant glucose 45 g (or food-grade substitute)",1],["alc","Alcohol prep pads",10],["hand","Hand light",2],["flare","Road hazard warning device (flares, triangles)",3],["triage","Regional triage tags",20],["erg","Emergency Response Guidebook, current",1,"yn"],["redbag","Red bags (per infection control plan)",1,"yn"],["handsan","Hand sanitizer, waterless (container)",1]]},{"g":"PPE (1 per crew member)","note":"Required count assumes a crew of 2.","items":[["ppehelm","Helmet",2],["ppeeye","Eye protection (safety)",2],["ppeglove","Work gloves",2],["ppevest","High visibility safety apparel",2],["iceye","Eye protection, clear disposable",2],["icgown","Gown / coat",2],["iccap","Surgical cap / foot covers",2],["icexam","Exam gloves",2],["icn95","N-95 respirator",2]]},{"g":"Optional BLS (per PA protocols)","opt":true,"items":[["o12","12-lead monitor with transmit",0],["ochar","Activated charcoal",0],["ocpap","CPAP with 2 disposable masks",0],["oco","CO monitor",0],["oglu","Electronic glucose meter",0],["oepiA","Epi auto-injector, adult",0],["oepiP","Epi auto-injector, pediatric",0],["oepiK","\"Check and Inject\" kit",0],["oglcg","Glucagon nasal / auto-injector",0],["ohemo","Hemostatic agent",0],["onarc","Naloxone, intranasal / auto-injector",0],["oneb","Nebulized bronchodilator",0]]},{"g":"IALS: airway, breathing and glucose","lvl":"IALS","items":[["idose","Pediatric dosing / sizing tape, current",1],["icpap","CPAP, portable, with 2 disposable masks",1,"yn"],["iair3","Rescue airway size 3 (King LT or i-gel)",1],["iair4","Rescue airway size 4 (King LT or i-gel)",1],["iair5","Rescue airway size 5 (King LT or i-gel)",1],["ineb","Nebulizer system",1],["iglm","Electronic glucose meter",1]]},{"g":"IALS: IV and IO","lvl":"IALS","items":[["iv14","IV catheter 14 ga",4],["iv16","IV catheter 16 ga",4],["iv18","IV catheter 18 ga",4],["iv20","IV catheter 20 ga",4],["iv22","IV catheter 22 ga",4],["iv24","IV catheter 24 ga",2],["imacro","Macrodrip set (10-20 gtt/mL)",2],["ivtq","IV tourniquet",2],["ivsol","IV solution, 1000 mL bag (2,000 mL total)",2],["ndl16","Hypodermic needle 16-18 ga",4],["ndl20","Hypodermic needle 20-22 ga",4],["ndl23","Hypodermic needle 23-25 ga",4],["isyr","Syringe (at least one 1 mL)",2],["ioped","IO needle, pediatric",1],["ioad","IO needle, adult",1],["iolg","IO needle, large adult",1]]},{"g":"IALS: medications","lvl":"IALS","items":[["ibron","Bronchodilator (albuterol, albuterol/ipratropium or levalbuterol)",1,"yn"],["idex","Dextrose (10% to 50%)",1,"yn"],["iepi","EPINEPHrine 1 mg vial or ampule",1,"yn"],["inarc","Naloxone",1,"yn"],["intg","Nitroglycerin, sublingual",1,"yn"]]},{"g":"IALS: monitor","lvl":"IALS","items":[["imon","Defib / monitor, 12-lead, transmit and printout",1],["imonad","Monitor defib pads, adult",1],["imonped","Monitor defib pads, pediatric",1],["iecgad","ECG electrodes, adult",12],["iecgped","ECG electrodes, pediatric",12],["ietco2","Waveform capnography (incl. intubated patient)",1,"yn"]]},{"g":"Optional IALS medications (per PA protocols)","lvl":"IALS","opt":true,"items":[["oapap","Acetaminophen",0],["odiph","DiphenhydrAMINE",0],["oepi01","EPINEPHrine 0.1 mg vial or ampule",0],["oglucg","Glucagon",0],["oibu","Ibuprofen",0],["oketo","Ketorolac",0],["omethyl","methylPREDNISolone",0],["on2o","Nitrous oxide",0],["oondan","Ondansetron (Zofran)",0]]}];
 let STATE_ALIAS={}; let STATE_HAVE={}; let BLS=BLS_BUILTIN; let STATE_INFO={v:'built-in',src:'Ver 1.0, July 1, 2025'};
@@ -1150,13 +1099,13 @@ function blsLog(){ Object.entries(V.blsCh||{}).forEach(([tid,n])=>{ const t=truc
 function reportsView(){
   const T=trucks(); const since=Date.now()-30*864e5;
   const cards=T.map(t=>{ const last=checksOf(t.id)[0]; const cur=curOf(t.id); const open=needsList(t.id).filter(x=>!x.done); const crit=open.some(x=>x.critical);
-    const n30=checksOf(t.id).filter(k=>k.ts>=since).length, r30=restocksOf(t.id).filter(k=>k.ts>=since).length; const st=truckState(t.id);
+    const n30=checksOf(t.id).filter(k=>k.ts>=since).length; const st=truckState(t.id);
     return '<div class="repcard st-'+st.st+'" style="border-left-color:var(--s,'+(crit?'var(--crit,#C92A2A)':open.length?'#E8590C':'var(--ok)')+')"><div class="top"><b style="font-size:22px">'+esc(t.name)+'</b><span class="status st-'+st.st+'"><i class="dot"></i>'+esc(st.text)+'</span></div>'+
       '<div class="muted" style="font-size:15px">'+(cur?'Check in progress, started '+fmtT(cur.started):last?'Last check '+fmtDT(last.ts)+(last.crew?' by '+esc(crewText(last.crew)):''):'No checks yet')+'</div>'+
       (()=>{ const b=blsTally(t.id); return '<div style="font-size:15px"><b>BLS / IALS:</b> '+(b.sh?'<b style="color:var(--crit,#C92A2A)">'+b.sh+' short</b>':'nothing short')+' · '+b.ok+'/'+b.total+' met'+(b.no?' · '+b.no+' not counted':'')+'</div>'; })()+
-      '<div class="repstats"><div><b>'+open.length+'</b><span>Needed now</span></div><div><b>'+n30+'</b><span>Checks, 30 days</span></div><div><b>'+r30+'</b><span>Restocks, 30 days</span></div></div>'+
+      '<div class="repstats"><div><b>'+open.length+'</b><span>Missing now</span></div><div><b>'+n30+'</b><span>Checks, 30 days</span></div></div>'+
       (open.length?'<div style="font-size:15px">'+open.slice(0,6).map(x=>esc(x.name)+(x.critical?' <b style="color:var(--crit,#C92A2A)">critical</b>':'')).join(' · ')+(open.length>6?' · +'+(open.length-6)+' more':'')+'</div>':'')+
-      '<div class="row"><button class="btn small" data-act="repneeds" data-t="'+t.id+'">Needed list</button><button class="btn small" data-act="rephist" data-t="'+t.id+'">History</button></div></div>'; }).join('');
+      '<div class="row"><button class="btn small" data-act="repneeds" data-t="'+t.id+'">Missing items</button><button class="btn small" data-act="rephist" data-t="'+t.id+'">History</button></div></div>'; }).join('');
   return topbar('Reports','Home')+'<div class="stack" style="max-width:860px"><div class="row"><button class="btn" data-act="repbls">'+ico('box')+' BLS / IALS list</button><button class="btn" data-act="repcrew">'+ico('people')+' Crew credit</button>'+(isAdmin()?'<button class="btn" data-act="replog">'+ico('clock')+' Change log</button>':'')+'</div>'+
     '<div class="lbl">Units</div><div class="rep">'+(cards||'<div class="card muted">No units yet.</div>')+'</div></div>';
 }
@@ -1182,7 +1131,7 @@ function accessView(){
   const codeCard=V.newCode?'<div class="card stack" style="border-left:6px solid var(--ok)"><b>Give this code to '+esc(V.newCode.name)+'</b><div class="codebox">'+esc(V.newCode.code)+'</div><span class="hint">It works once, on one phone, for 7 days. They open Rig Check and type it in. Tap New code if they need to add another phone.</span><div class="row"><button class="btn small" data-act="copycode">Copy code</button><button class="btn small" data-act="hidecode">Done</button></div></div>':'';
   return topbar('People & access',V.setup?'Setup':'Home')+'<div class="stack" style="max-width:760px">'+codeCard+
     '<div class="card stack"><b>Add a person</b><div class="row"><input id="pname" class="sinp" placeholder="Name, e.g. J. Miller" style="flex:1;min-width:180px"><select id="prole" class="sinp" style="width:auto"><option value="crew">Crew</option><option value="supervisor">Supervisor</option></select><button class="btn small primary" data-act="accadd">Add and get code</button></div>'+
-    '<p class="hint">Crew can do rig checks and restocks. Supervisors can also set up trucks and manage people. When someone leaves, tap Remove access: every phone they used stops working.</p></div>'+body+'</div>';
+    '<p class="hint">Crew can do rig checks. Supervisors can also set up trucks and manage people. When someone leaves, tap Remove access: every phone they used stops working.</p></div>'+body+'</div>';
 }
 async function loadAccess(){ V.access=null; render(); try{ V.access=await call('accessList'); }catch(e){ toast(String(e.message)==='NOT_ALLOWED'?'Only supervisors can see this.':'Can\'t load people without a signal.'); V.access={people:[],devices:[]}; } render(); }
 async function accessDo(fn,args,okMsg,log){ try{ const r=await call(fn,...args); if(okMsg) toast(okMsg); if(log) logChange('',log); await loadAccess(); loadPeople(); return r; }catch(e){ const m=String(e.message); toast(m==='DUPLICATE'?'Someone with that name already has access.':m==='NOT_ALLOWED'?'That is not allowed.':'That didn\'t work. Check your signal.'); return null; } }
@@ -1217,16 +1166,49 @@ function logView(){
     body=L.length?'<div class="card" style="padding:6px 12px">'+L.map(x=>'<div class="logrow"><span class="when">'+new Date(x.t).toLocaleDateString([], {month:'short',day:'numeric'})+' '+fmtT(x.t)+'</span><span>'+esc(x.text)+'</span><span class="who">'+esc(x.by)+(x.tn&&!V.logTruck?' · '+esc(x.tn):'')+'</span></div>').join('')+'</div>':'<div class="card empty"><b>No changes yet.</b><span class="muted">Every change made in truck setup is listed here.</span></div>'; }
   return topbar('Change log',V.backTo==='reports'?'Reports':V.setup?'Setup':'Home')+'<div class="stack">'+filt+body+'</div>';
 }
+function crewTally(K,since){
+  const tally={}; const T0=n=>tally[n]=tally[n]||{checks:0,items:0};
+  K.forEach(k=>{ const cr=crewArr(k.crew); cr.forEach(n=>{ T0(n); tally[n].checks++; }); Object.entries(k.credit||{}).forEach(([n,c])=>{ T0(n); tally[n].items+=c; }); });
+  const names=Object.keys(tally).sort((a,b)=>tally[b].checks-tally[a].checks||a.localeCompare(b));
+  return {tally,names};
+}
+function crewMonths(limit){
+  const key=d=>d.getFullYear()*12+d.getMonth();
+  const K=list('checks/'); const now=key(new Date());
+  let first=K.reduce((m,k)=>Math.min(m,key(new Date(k.ts))),now); if(limit) first=Math.max(first,now-limit+1);
+  const months=[]; for(let m=now;m>=first;m--) months.push(m);
+  const by={}; roster().forEach(n=>by[n]={});
+  K.forEach(k=>{ const m=key(new Date(k.ts)); if(m<first||m>now) return; crewArr(k.crew).forEach(n=>{ by[n]=by[n]||{}; by[n][m]=(by[n][m]||0)+1; }); });
+  const rows=Object.keys(by).map(n=>{ const c=months.map(m=>by[n][m]||0); return [n].concat(c,[c.reduce((x,y)=>x+y,0)]); }).sort((a,b)=>b[b.length-1]-a[a.length-1]||a[0].localeCompare(b[0]));
+  const head=['Provider'].concat(months.map(m=>new Date(Math.floor(m/12),m%12,1).toLocaleDateString([], {month:'short',year:'numeric'})),['Total']);
+  return {head,rows};
+}
+const crewTable=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i?'<td>'+v+'</td>':'<th>'+esc(v)+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
+function crewCSV(){
+  const {head,rows}=crewMonths(0);
+  const cell=v=>{ let x=String(v); if(/^[=+@-]/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; };
+  return [head].concat(rows).map(r=>r.map(cell).join(',')).join('\r\n');
+}
+function crewExport(){
+  const url=URL.createObjectURL(new Blob(['\ufeff'+crewCSV()],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a'); a.href=url; a.download='rig-checks-by-month-'+dayKey()+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function crewPrint(){
+  const {head,rows}=crewMonths(12);
+  let el=document.getElementById('printrep'); if(el) el.remove();
+  el=document.createElement('div'); el.id='printrep';
+  el.innerHTML='<h1>Rig checks by provider, by month</h1><p>Printed '+esc(new Date().toLocaleDateString())+'</p>'+crewTable(head,rows);
+  document.body.appendChild(el); window.print();
+}
 function crewPage(){
   const days=V.creditDays; const since=days?Date.now()-days*864e5:0;
   const K=list('checks/').filter(k=>k.ts>=since).sort((a,b)=>b.ts-a.ts);
-  const tally={}; const T0=n=>tally[n]=tally[n]||{checks:0,items:0,rs:0};
-  K.forEach(k=>{ const cr=crewArr(k.crew); cr.forEach(n=>{ T0(n); tally[n].checks++; }); Object.entries(k.credit||{}).forEach(([n,c])=>{ T0(n); tally[n].items+=c; }); });
-  list('restocks/').filter(k=>k.ts>=since).forEach(k=>crewArr(k.crew).forEach(n=>{ T0(n); tally[n].rs++; }));
-  const names=Object.keys(tally).sort((a,b)=>(tally[b].checks+tally[b].rs)-(tally[a].checks+tally[a].rs)||a.localeCompare(b));
+  const {tally,names}=crewTally(K,since);
   const seg='<div class="seg2" role="group">'+[[7,'7 days'],[30,'30 days'],[90,'90 days'],[0,'All time']].map(([d,l])=>'<button data-act="creditdays" data-v="'+d+'" aria-pressed="'+(days===d)+'">'+l+'</button>').join('')+'</div>';
-  return topbar('Crew credit',V.backTo==='reports'?'Reports':'Home')+'<div class="stack">'+seg+
-    '<div class="card"><div class="credit"><div class="lbl"><span>Crew member</span><span>Rig checks</span><span>Restocks</span><span>Items</span></div>'+(names.length?names.map(n=>'<div><b>'+esc(n)+'</b><span class="mono">'+tally[n].checks+'</span><span class="mono">'+tally[n].rs+'</span><span class="mono muted">'+tally[n].items+'</span></div>').join(''):'<p class="muted">No checks or restocks in this time.</p>')+'</div></div>'+
+  const mo=isAdmin()?crewMonths(12):null;
+  const tools=mo?'<div class="lbl">Rig checks by month</div><div class="card monthcard"><div class="monthwrap">'+crewTable(mo.head,mo.rows)+'</div></div><div class="row" style="gap:10px"><button class="btn primary" data-act="crewexport">Export spreadsheet</button><button class="btn" data-act="crewprint">Print</button></div><div class="lbl">Totals</div>':'';
+  return topbar('Crew credit',V.backTo==='reports'?'Reports':V.backTo==='hist'?'History':'Home')+'<div class="stack">'+tools+seg+
+    '<div class="card"><div class="credit"><div class="lbl"><span>Crew member</span><span>Rig checks</span><span>Items</span></div>'+(names.length?names.map(n=>'<div><b>'+esc(n)+'</b><span class="mono">'+tally[n].checks+'</span><span class="mono muted">'+tally[n].items+'</span></div>').join(''):'<p class="muted">No checks in this time.</p>')+'</div></div>'+
     (K.length?'<div class="lbl">Recent checks</div><div class="card" style="padding:6px 12px">'+K.slice(0,30).map(k=>'<div class="logrow"><span class="when">'+new Date(k.ts).toLocaleDateString([], {month:'short',day:'numeric'})+' '+fmtT(k.ts)+'</span><span><b>'+esc(k.truckName||'')+'</b> · '+esc(crewText(k.crew)||'—')+'</span><span class="who">'+(k.credit?Object.entries(k.credit).map(([n,c])=>esc(n)+' '+c).join(' · '):'')+'</span></div>').join('')+'</div>':'')+'</div>';
 }
 async function loadLog(){ V.logRows=null; render(); try{ const r=await call('listPrefix','log/',500); const rows=Object.values(r||{}).map(j=>{ try{ return JSON.parse(j); }catch(e){ return null; } }).filter(Boolean);
@@ -1261,19 +1243,17 @@ function truckView(){
   const t=truck(V.tid); if(!t) return homeView();
   if(V.setup){ const rq=blsAll().filter(x=>!x.opt); const dn=rq.filter(it=>reqPlacedQty(t.id,it)>=Math.max(1,it.req)).length; return tabHead('Setup')+unitSheet()+(()=>{ const nC=containersOf(t.id).length; return '<div class="steps"><div class="step '+(nC?'done':'cur')+'"><span class="num">'+(nC?'✓':'1')+'</span><span><b>Compartments and bags</b><small>'+(nC?nC+' set up below. Add more any time.':'Add each compartment, then the bags inside it.')+'</small></span><span></span></div>'+
       '<div class="step '+(dn===rq.length?'done':nC?'cur':'')+'"><span class="num">'+(dn===rq.length?'✓':'2')+'</span><span><b>Place the list (BLS + IALS)</b><small>'+dn+' of '+rq.length+' required items placed'+(haveLooseList(t.id).length?'<br><span class="haveflag">'+haveLooseList(t.id).length+' you have but have not placed</span>':'')+'</small></span><button class="btn small '+(nC?'primary':'')+'" data-act="reqtruck">'+(dn?'Continue':'Start')+'</button></div></div>'; })()+'<div class="sec"><span class="lbl">Truck photo</span></div>'+truckPhotoPanel(t)+truckBody(t); }
-  const rx=rsOn(t.id);
-  if(rx) return tabHead('Restock')+'<p class="hint" style="margin:0 0 12px">Find what you used: search for it, or open the compartment and bag. Tap <b>+ Restock</b> on each item.</p>'+truckBody(t)+rsBasket(rx);
   return truckPage(t);
 }
 function restockHub(){
   const t=truck(V.tid); if(!t) return homeView();
-  const rscard='<div class="card rscard"><div><b>Used supplies on a call?</b><br><span class="muted" style="font-size:15px">Pick just what you used. No full check.</span></div><button class="btn go" data-act="rsbegin">Restock after a call</button></div>';
-  return (V.backTo==='reports'?topbar('Restock · '+t.name,'Reports'):topbar('Restock · '+t.name,t.name))+rscard+'<div style="margin-top:18px">'+needsView(t)+'</div>'+unitSheet();
+  return (V.backTo==='reports'?topbar('Missing items · '+t.name,'Reports'):topbar('Missing items · '+t.name,t.name))+needsView(t)+unitSheet();
 }
 function historyPage(){
   const t=truck(V.tid); if(!t) return homeView();
-  if(V.backTo==='tab') return tabHead('History')+historyView(t)+unitSheet();
-  return topbar('History · '+t.name,V.backTo==='reports'?'Reports':'More')+historyView(t);
+  const rep=isAdmin()?'<button class="btn wide" data-act="provreport" style="margin-bottom:12px">'+ico('people')+' Rig checks by provider by month · export or print</button>':'';
+  if(V.backTo==='tab') return tabHead('History')+rep+historyView(t)+unitSheet();
+  return topbar('History · '+t.name,V.backTo==='reports'?'Reports':'More')+rep+historyView(t);
 }
 function nodeThumb(n){ return n.photo?thumbOf(n.photo.file):''; }
 function truckBody(t){
@@ -1282,9 +1262,7 @@ function truckBody(t){
   if(q){
     const hits=allNodes().filter(n=>n.truck===t.id&&((n.name||'').toLowerCase().includes(q)||(n.code||'').toLowerCase()===q)).slice(0,60);
     const hl=s=>{ const i=s.toLowerCase().indexOf(q); return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length)); };
-    const rx=rsOn(t.id);
     return search+'<div class="results">'+(hits.length?hits.map(n=>{ const th=nodeThumb(n);
-      if(rx&&n.kind==='item') return '<div class="rsrow'+((rx.items||{})[n.id]?' on':'')+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':ico('item'))+'</span><span style="min-width:0"><b>'+hl(n.name)+'</b><small>'+esc(pathText(n.id))+'</small></span><span class="rsc">'+rsStep(n.id,rx)+'</span></div>';
       return '<button class="res" data-act="open" data-n="'+esc(n.id)+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':kindIcon(n))+'</span><span><b>'+hl(n.name)+'</b><small>'+esc(pathText(n.id)||LOC_NAME[n.loc]||'')+'</small></span><span class="chev">›</span></button>'; }).join(''):'<div class="card muted">Nothing on '+esc(t.name)+' matches "'+esc(V.q)+'".</div>')+'</div>';
   }
   const cur=curOf(t.id); const C=topComps(t.id);
@@ -1303,25 +1281,20 @@ function needsList(tid){
 function needsView(t){
   const cur=curOf(t.id); const L=needsList(t.id); const open=L.filter(x=>!x.done), done=L.filter(x=>x.done);
   const last=checksOf(t.id)[0];
-  const head='<div class="row between" style="margin-bottom:10px"><div><h2 style="font-size:24px">Needed</h2><div class="muted" style="font-size:15px">'+(cur?'From the check in progress':last?'From the check on '+fmtDT(last.ts):'No checks yet')+'</div></div>'+(open.length?'<button class="btn small" data-act="copyneeds">Copy list</button>':'')+'</div>';
+  const head='<div class="row between" style="margin-bottom:10px"><div><h2 style="font-size:24px">Missing or failed</h2><div class="muted" style="font-size:15px">'+(cur?'From the check in progress':last?'From the check on '+fmtDT(last.ts):'No checks yet')+'</div></div>'+(open.length?'<button class="btn small" data-act="copyneeds">Copy list</button>':'')+'</div>';
   const row=x=>{ const n=node(x.node); const th=n?nodeThumb(n):''; const st=x.done?'ok':x.critical?'crit':'short';
-    return '<div class="need st-'+st+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':ico(n&&n.kind!=='item'?'bag':'item'))+'</span><div style="min-width:0"><b>'+esc(x.name)+'</b><small>'+esc(x.path||'')+(x.done?' · restocked '+(x.t?fmtT(x.t):'')+(x.by?' by '+esc(x.by):''):'')+'</small></div>'+
-      (x.done?'<span class="pill">✓ '+(x.qty>1?x.qty+' restocked':'Done')+'</span>':'<button class="btn small go" data-act="restock" data-n="'+esc(x.node)+'" data-src="'+x.src+'"'+(x.idx!=null?' data-i="'+x.idx+'"':'')+'>'+(x.type==='count'?'Restocked '+x.need:'Fixed')+'</button>')+'</div>'; };
-  return head+(open.length?'<div class="list">'+open.map(row).join('')+'</div>':'<div class="card empty"><b>Nothing needed.</b><span class="muted">Items that fail during a check show up here.</span></div>')+
-    (done.length?'<div class="lbl" style="margin:18px 0 8px">Restocked on this check</div><div class="list">'+done.map(row).join('')+'</div>':'')+'<textarea id="copybox" readonly hidden style="width:100%;min-height:140px;margin-top:10px"></textarea>';
-}
-function rsHist(k){
-  const items=k.items||[]; const n=items.reduce((a,b)=>a+(b.qty||0),0);
-  return '<details class="hist rs" id="r'+k.ts+'"><summary><span><b>'+fmtDT(k.ts)+'</b> · Restock after a call<br><small class="muted">'+esc(crewText(k.crew)||'—')+'</small></span><span class="pill" style="--s:#0B7A6E">'+n+' restocked</span></summary><div class="body"><div class="loglist">'+
-    items.map(x=>'<div><span class="mono muted">'+(x.qty||1)+'×</span><span>'+esc(x.name)+' <span class="muted">('+esc(x.path||'')+')</span></span><span class="muted">'+esc(x.by||k.by||'')+'</span></div>').join('')+'</div></div></details>';
+    return '<div class="need st-'+st+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':ico(n&&n.kind!=='item'?'bag':'item'))+'</span><div style="min-width:0"><b>'+esc(x.name)+'</b><small>'+esc(x.path||'')+(x.done?' · fixed '+(x.t?fmtT(x.t):'')+(x.by?' by '+esc(x.by):''):'')+'</small></div>'+
+      (x.done?'<span class="pill">✓ Fixed</span>':'<button class="btn small go" data-act="restock" data-n="'+esc(x.node)+'" data-src="'+x.src+'"'+(x.idx!=null?' data-i="'+x.idx+'"':'')+'>Fixed</button>')+'</div>'; };
+  return head+(open.length?'<div class="list">'+open.map(row).join('')+'</div>':'<div class="card empty"><b>Nothing missing.</b><span class="muted">Items that fail during a check show up here.</span></div>')+
+    (done.length?'<div class="lbl" style="margin:18px 0 8px">Fixed on this check</div><div class="list">'+done.map(row).join('')+'</div>':'')+'<textarea id="copybox" readonly hidden style="width:100%;min-height:140px;margin-top:10px"></textarea>';
 }
 function historyView(t){
-  const K=checksOf(t.id).map(k=>Object.assign({_t:'c'},k)).concat(restocksOf(t.id).map(k=>Object.assign({_t:'r'},k))).sort((a,b)=>b.ts-a.ts);
-  if(!K.length) return '<div class="card empty"><b>Nothing here yet.</b><span class="muted">Finished rig checks and restocks after calls are kept here.</span></div>';
-  return '<div class="list">'+K.map(k=>{ if(k._t==='r') return rsHist(k); const open=(k.failed||[]).filter(f=>!f.restocked).length; const st=open?((k.failed||[]).some(f=>f.critical&&!f.restocked)?'crit':'short'):'ok'; const R=k.restocked||[];
-    return '<details class="hist st-'+st+'" id="h'+k.ts+'"><summary><span><b>'+fmtDT(k.ts)+'</b><br><small class="muted">'+esc(crewText(k.crew)||'—')+(k.miles?' · '+esc(k.miles)+' mi':'')+' · '+k.pass+' passed · '+(k.failed||[]).length+' failed · '+k.notChecked+' not checked</small></span><span class="pill">'+(open?open+' still needed':R.length?R.length+' restocked':'All good')+'</span></summary><div class="body">'+
+  const K=checksOf(t.id).slice().sort((a,b)=>b.ts-a.ts);
+  if(!K.length) return '<div class="card empty"><b>Nothing here yet.</b><span class="muted">Finished rig checks are kept here.</span></div>';
+  return '<div class="list">'+K.map(k=>{ const open=(k.failed||[]).filter(f=>!f.restocked).length; const st=open?((k.failed||[]).some(f=>f.critical&&!f.restocked)?'crit':'short'):'ok'; const R=k.restocked||[];
+    return '<details class="hist st-'+st+'" id="h'+k.ts+'"><summary><span><b>'+fmtDT(k.ts)+'</b><br><small class="muted">'+esc(crewText(k.crew)||'—')+(k.miles?' · '+esc(k.miles)+' mi':'')+' · '+k.pass+' passed · '+(k.failed||[]).length+' failed · '+k.notChecked+' not checked</small></span><span class="pill">'+(open?open+' still missing':R.length?R.length+' fixed':'All good')+'</span></summary><div class="body">'+
       ((k.failed||[]).length?'<div><span class="lbl">Failed</span><ul>'+k.failed.map(f=>'<li>'+esc(f.name)+' <span class="muted">('+esc(f.path)+')</span>'+(f.restocked?' ✓':'')+'</li>').join('')+'</ul></div>':'')+
-      (k.credit&&Object.keys(k.credit).length?'<div><span class="lbl">Who checked what</span><div>'+Object.entries(k.credit).map(([n,c])=>esc(n)+': '+c+' item'+(c===1?'':'s')).join(' · ')+'</div></div>':'')+'<div><span class="lbl">Restock log</span>'+(R.length?'<div class="loglist">'+R.map(r=>'<div><span class="mono muted">'+fmtT(r.t)+'</span><span>'+esc(r.name)+(r.qty>1?' × '+r.qty:'')+' <span class="muted">('+esc(r.path||'')+')</span></span><span class="muted">'+esc(r.by||'')+'</span></div>').join('')+'</div>':'<div class="muted">Nothing restocked.</div>')+'</div></div></details>'; }).join('')+'</div>';
+      (k.credit&&Object.keys(k.credit).length?'<div><span class="lbl">Who checked what</span><div>'+Object.entries(k.credit).map(([n,c])=>esc(n)+': '+c+' item'+(c===1?'':'s')).join(' · ')+'</div></div>':'')+(R.length?'<div><span class="lbl">Fixed</span>'+'<div class="loglist">'+R.map(r=>'<div><span class="mono muted">'+fmtT(r.t)+'</span><span>'+esc(r.name)+(r.qty>1?' × '+r.qty:'')+' <span class="muted">('+esc(r.path||'')+')</span></span><span class="muted">'+esc(r.by||'')+'</span></div>').join('')+'</div></div>':'')+'</div></details>'; }).join('')+'</div>';
 }
 function crumbsFor(n){ const t=truck(n.truck); const A=ancestors(n.id); return '<div class="crumbs"><button data-act="truck" data-t="'+esc(n.truck)+'">'+esc(t?t.name:'Truck')+'</button>'+A.map(a=>'<span>›</span><button data-act="open" data-n="'+esc(a.id)+'">'+esc(a.code||a.name)+'</button>').join('')+'</div>'; }
 function photoPanel(n){
@@ -1357,24 +1330,6 @@ function itemRow(it,cur,editing){
   const lk=!(V.screen==='node'&&V.nid===it.id); const opn=lk?' data-act="itemopen" data-n="'+esc(it.id)+'"':'';
   return '<div class="item st-'+st+'" id="it-'+esc(it.id)+'"><'+(lk?'button':'span')+' class="rt'+(lk?' ilink':'')+'"'+opn+(lk?' aria-label="Open '+esc(it.name)+'"':'')+'>'+(th?'<img src="'+esc(th)+'" alt="">':ico('item'))+'</'+(lk?'button':'span')+'><div style="min-width:0">'+(lk?'<button class="iname"'+opn+'>'+nodeNameHTML(it)+'</button>':nodeNameHTML(it))+'<small>'+meta+(it.critical?' · <span class="c">Critical</span>':'')+'</small></div>'+kitList+ctl+'</div>';
 }
-function rsItemRow(it,x){
-  const th=nodeThumb(it); const q=(x.items||{})[it.id]||0;
-  return '<div class="rsrow'+(q?' on':'')+'" id="it-'+esc(it.id)+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':ico('item'))+'</span><span style="min-width:0">'+nodeNameHTML(it)+'<small>'+(it.type==='count'?'Should have '+(+it.par||0):'Pass / fail item')+'</small></span><span class="rsc">'+rsStep(it.id,x)+'</span></div>';
-}
-function rsStartView(){
-  const t=truck(V.tid); if(!t) return homeView(); const R=roster(); const P=V.rpick||[];
-  return topbar('Restock after a call',t.name)+'<div class="nodebody"><div class="card stack" style="border-left:6px solid #0B7A6E">'+
-    '<span class="lbl">Who is restocking? Tap everyone</span><div class="chips">'+R.concat(P.filter(n=>!R.includes(n))).map(n=>'<button class="chip" data-act="rspick" data-v="'+esc(n)+'" aria-pressed="'+P.includes(n)+'">'+esc(n)+'</button>').join('')+'</div>'+
-    (LOCAL?'<div class="row"><input id="rsnew" class="sinp" placeholder="Someone not listed? Type their name" autocomplete="off" style="flex:1;min-width:180px"><button class="btn small" data-act="rsaddname">Add</button></div>':'')+
-    '<button class="btn wide rsadd" data-act="rsgo" style="min-height:60px">Start restocking</button></div></div>';
-}
-function rsReviewView(){
-  const x=RS(); if(!x) return truckView(); const t=truck(x.tid);
-  const rows=Object.entries(x.items||{}).map(([id,q])=>{ const n=node(id); if(!n) return ''; const th=nodeThumb(n);
-    return '<div class="rsrow on"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':ico('item'))+'</span><span style="min-width:0">'+nodeNameHTML(n)+'<small>'+esc(pathText(id))+'</small></span><span class="rsc">'+rsStep(id,x)+'</span></div>'; }).join('');
-  return topbar('Review restock',t?t.name:'Back')+'<div class="nodebody"><p class="muted" style="margin:0">'+fmtDT(Date.now())+' · '+esc(crewText(x.crew))+'</p><div class="list">'+(rows||'<div class="card muted">Nothing picked yet.</div>')+'</div>'+
-    '<div class="row between"><button class="btn" data-act="rsmore">+ Add more</button><button class="btn go" data-act="rssave" '+(rows?'':'disabled')+' style="min-width:180px">Save restock</button></div></div>';
-}
 function editRow(k){
   const isItem=k.kind==='item'; const th=nodeThumb(k);
   if(k.kit){ const kd=kitById(k.kit); return '<div class="erow" id="it-'+esc(k.id)+'"><div class="top"><span style="min-width:0">'+nodeNameHTML(k)+'</span><button class="iconbtn" data-act="photo" data-k="node:'+esc(k.id)+'" aria-label="Photo">'+(th?'<img src="'+esc(th)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">':ico('cam'))+'</button></div>'+
@@ -1387,7 +1342,7 @@ function editRow(k){
 }
 function nodeView(){
   const n=node(V.nid); if(!n) return truckView();
-  const t=truck(n.truck); const rx=rsOn(n.truck); const cur=(V.setup||rx)?null:curOf(n.truck); const kids=kidsOf(n.id); const editing=V.setup;
+  const t=truck(n.truck); const cur=V.setup?null:curOf(n.truck); const kids=kidsOf(n.id); const editing=V.setup;
   const parent=n.parent?node(n.parent):null; const backLabel=parent?(parent.code||parent.name):(t?t.name:'Truck');
   const s=nodeStats(n,cur);
   let head='';
@@ -1398,20 +1353,19 @@ function nodeView(){
       '<div class="row"><button class="btn small" data-act="move" data-n="'+esc(n.id)+'">'+ico('move')+' Move '+(n.kind==='comp'?'to another truck':'somewhere else')+'</button><button class="btn small danger" data-act="del" data-n="'+esc(n.id)+'">'+(V.arm==='d'+n.id?'Delete with '+itemsUnder(n.id).length+' items?':'Delete this '+(n.kind==='comp'?'compartment':(n.label||'bag').toLowerCase())+'')+'</button></div></div>';
   }
   const passAll= cur&&!editing&&s.total? '<button class="btn go wide" data-act="passall">✓ Everything in here passes ('+s.total+')</button><div class="muted" style="text-align:center;font-size:15px;margin-top:-6px">'+s.pass+' passed · '+s.fail+' failed · '+s.left+' not checked</div>':'';
-  const hint= !cur&&!editing&&!rx&&s.total? '<div class="banner">Viewing only. Go back to '+esc(t?t.name:'the truck')+' and tap Start check to mark items.</div>':'';
+  const hint= !cur&&!editing&&s.total? '<div class="banner">Viewing only. Go back to '+esc(t?t.name:'the truck')+' and tap Start check to mark items.</div>':'';
   const containers=kids.filter(k=>k.kind!=='item'), items=kids.filter(k=>k.kind==='item');
   const contHTML=containers.map(k=>{ if(editing) return editRow(k); const ks=nodeStats(k,cur); const th=nodeThumb(k);
-    const pk=rx?rsPickedUnder(k.id,rx):0;
-    return '<button class="kid st-'+ks.st+'" id="it-'+esc(k.id)+'" data-act="open" data-n="'+esc(k.id)+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':kindIcon(k))+'</span><span style="min-width:0"><b>'+esc(k.name)+'</b><small>'+(pk?'<span class="picked">'+pk+' picked · </span>':'')+esc(k.label||'Bag')+' · '+(cur?(ks.pass+ks.fail)+' of '+ks.total+' checked'+(ks.fail?' · '+ks.fail+' failed':''):ks.total+' item'+(ks.total===1?'':'s'))+'</small></span><span class="chev">›</span></button>'; }).join('');
-  const itemHTML=items.map(it=>rx?rsItemRow(it,rx):itemRow(it,cur,editing)).join('');
+    return '<button class="kid st-'+ks.st+'" id="it-'+esc(k.id)+'" data-act="open" data-n="'+esc(k.id)+'"><span class="rt">'+(th?'<img src="'+esc(th)+'" alt="">':kindIcon(k))+'</span><span style="min-width:0"><b>'+esc(k.name)+'</b><small>'+esc(k.label||'Bag')+' · '+(cur?(ks.pass+ks.fail)+' of '+ks.total+' checked'+(ks.fail?' · '+ks.fail+' failed':''):ks.total+' item'+(ks.total===1?'':'s'))+'</small></span><span class="chev">›</span></button>'; }).join('');
+  const itemHTML=items.map(it=>itemRow(it,cur,editing)).join('');
   const add= editing&&n.kind!=='item'?addBox(n):'';
   const empty= !kids.length&&!editing? '<div class="card empty"><b>Nothing in here yet.</b><span class="muted">A supervisor adds what goes here in Truck setup.</span></div>':'';
   let nav='';
-  if(!editing&&!rx&&n.kind==='comp'){ const C=topComps(n.truck); const i=C.findIndex(c=>c.id===n.id); const prev=C[i-1], next=C[i+1];
+  if(!editing&&n.kind==='comp'){ const C=topComps(n.truck); const i=C.findIndex(c=>c.id===n.id); const prev=C[i-1], next=C[i+1];
     nav='<div class="navfoot">'+(prev?'<button class="btn" data-act="open" data-n="'+esc(prev.id)+'">‹ '+esc(prev.code||prev.name)+'</button>':'<button class="btn" data-act="truck" data-t="'+esc(n.truck)+'">‹ Truck</button>')+(next?'<button class="btn primary next" data-act="open" data-n="'+esc(next.id)+'"><span>Next: '+esc((next.code?next.code+' ':'')+next.name)+'</span><span>›</span></button>':'<button class="btn primary" data-act="truck" data-t="'+esc(n.truck)+'">Back to truck</button>')+'</div>'; }
   if(n.kind==='item') return topbar(n.name,backLabel,'','',crumbsFor(n))+'<div class="nodebody">'+photoPanel(n)+'<div class="list">'+itemRow(n,cur,editing)+'</div></div>';
   return topbar(n.name,backLabel,'',n.code,crumbsFor(n))+
-    '<div class="nodebody">'+head+photoPanel(n)+hint+passAll+add+(contHTML?'<div class="list">'+contHTML+'</div>':'')+(itemHTML?'<div class="list">'+itemHTML+'</div>':'')+empty+'</div>'+nav+(rx?rsBasket(rx):'');
+    '<div class="nodebody">'+head+photoPanel(n)+hint+passAll+add+(contHTML?'<div class="list">'+contHTML+'</div>':'')+(itemHTML?'<div class="list">'+itemHTML+'</div>':'')+empty+'</div>'+nav;
 }
 function addCompView(){
   const t=truck(V.tid); if(!t) return homeView();
@@ -1446,10 +1400,10 @@ function render(){
   if(!LOCAL&&!tok()){ document.getElementById('app').innerHTML=signinView(); const el=document.getElementById(V.needName?'siname':'sicode'); if(el&&document.activeElement!==el&&!V.siFocused){ V.siFocused=1; } return; }
   if(!loaded||drag) return;
   const ae=document.activeElement, fid=ae&&ae.id; let ss=null,se=null; try{ ss=ae.selectionStart; se=ae.selectionEnd; }catch(e){}
-  const keep={}; if(fid&&ae.dataset&&ae.dataset.chg==='bls') keep[fid]=ae.value; document.querySelectorAll('[data-keep]').forEach(el=>{ if(el.id) keep[el.id]=el.value; }); ['crewnew','miles','newname','newpar','newtype','tnew','ccode','cname','cloc','spname','gname','gnew','gpin','gpin2','p0','p1','p2','rnew','rsnew','rsrun','pname','prole','sicode','siname','cname','creq','aliasin','kitnew'].forEach(id=>{ const el=document.getElementById(id); if(el) keep[id]=el.value; });
+  const keep={}; if(fid&&ae.dataset&&ae.dataset.chg==='bls') keep[fid]=ae.value; document.querySelectorAll('[data-keep]').forEach(el=>{ if(el.id) keep[el.id]=el.value; }); ['crewnew','miles','newname','newpar','newtype','tnew','ccode','cname','cloc','spname','gname','gnew','gpin','gpin2','p0','p1','p2','rnew','pname','prole','sicode','siname','cname','creq','aliasin','kitnew'].forEach(id=>{ const el=document.getElementById(id); if(el) keep[id]=el.value; });
   const od=[...document.querySelectorAll('details[id][open]')].map(d=>d.id);
-  const html= V.screen==='truck'?truckView(): V.screen==='node'?nodeView(): V.screen==='addcomp'?addCompView(): V.screen==='move'?moveView(): V.screen==='trucks'?manageView(): V.screen==='gate'?gateView(): V.screen==='pin'?pinView(): V.screen==='roster'?rosterView(): V.screen==='log'?logView(): V.screen==='crew'?crewPage(): V.screen==='rsstart'?rsStartView(): V.screen==='access'?accessView(): V.screen==='more'?moreView(): V.screen==='kits'?kitsView(): V.screen==='reports'?reportsView(): V.screen==='bls'?blsView(): V.screen==='reqpick'?reqPickView(): V.screen==='reqtruck'?placeView(): V.screen==='reqlink'?reqLinkView(): V.screen==='restock'?restockHub(): V.screen==='history'?historyPage(): V.screen==='rsreview'?rsReviewView(): homeView();
-  const showNav=!['reqpick','reqlink','rsstart','rsreview'].includes(V.screen); document.body.classList.toggle('nonav',!showNav); document.getElementById('app').innerHTML=html+(showNav?tabBar():'');
+  const html= V.screen==='truck'?truckView(): V.screen==='node'?nodeView(): V.screen==='addcomp'?addCompView(): V.screen==='move'?moveView(): V.screen==='trucks'?manageView(): V.screen==='gate'?gateView(): V.screen==='pin'?pinView(): V.screen==='roster'?rosterView(): V.screen==='log'?logView(): V.screen==='crew'?crewPage(): V.screen==='access'?accessView(): V.screen==='more'?moreView(): V.screen==='kits'?kitsView(): V.screen==='reports'?reportsView(): V.screen==='bls'?blsView(): V.screen==='reqpick'?reqPickView(): V.screen==='reqtruck'?placeView(): V.screen==='reqlink'?reqLinkView(): V.screen==='restock'?restockHub(): V.screen==='history'?historyPage(): homeView();
+  const showNav=!['reqpick','reqlink'].includes(V.screen); document.body.classList.toggle('nonav',!showNav); document.getElementById('app').innerHTML=html+(showNav?tabBar():'');
   Object.entries(keep).forEach(([id,v])=>{ const el=document.getElementById(id); if(el) el.value=v; });
   od.forEach(id=>{ const d=document.getElementById(id); if(d) d.open=true; });
   if(fid){ const el=document.getElementById(fid); if(el){ el.focus({preventScroll:true}); try{ if(ss!=null) el.setSelectionRange(ss,se); }catch(e){} } }
@@ -1467,7 +1421,6 @@ const A={
   manage:()=>{ go('trucks'); return false; },
   pickunit:b=>{ V.unit=b.dataset.t; ls.set('rc3-unit',V.unit); },
   hcheck:()=>{ const u=homeUnit(); if(!u) return false; go('truck',{tid:u.id,q:'',tab:'truck'}); return false; },
-  hrestock:()=>{ const u=homeUnit(); if(!u) return false; V.backTo=''; if(RS()&&RS().tid===u.id){ go('truck',{tid:u.id,q:''}); return false; } go('restock',{tid:u.id,q:''}); return false; },
   hhistory:()=>{ const u=homeUnit(); if(!u) return false; V.backTo=''; go('history',{tid:u.id}); return false; },
   hreports:()=>{ V.backTo=''; go('reports'); return false; },
   hedit:()=>{ if(!isAdmin()){ toast('Unit edit is for supervisors.'); return false; } V.setup=true; V.setupBy=me(); touchSetup(); const u=homeUnit(); if(u) go('truck',{tid:u.id,q:'',tab:'truck'}); else go('home'); toast('Unit edit is open. Tap Exit setup when you are done.'); return false; },
@@ -1525,12 +1478,11 @@ const A={
     saveNode(n); if(before!==rid) logChange(n.truck,it?'Linked '+fullPath(n.id)+' to required item "'+it.name+'"':'Unlinked '+fullPath(n.id)+' from the required list'); toast(it?'Counts toward: '+it.name:'Not on the required list'); V.linkId=null; openNode(n.id); return false; },
   tab_home:()=>{ if(V.setup) A.exitsetup(); V.backTo=''; go('home'); return false; },
   tab_check:()=>{ const u=homeUnit(); V.setup=false; SS.set('rc3-setup',null); V.backTo=''; if(!u){ go('home'); return false; } go('truck',{tid:u.id,q:'',tab:'truck'}); return false; },
-  tab_restock:()=>{ const u=homeUnit(); V.setup=false; SS.set('rc3-setup',null); V.backTo=''; if(!u){ go('home'); return false; } if(RS()&&RS().tid===u.id){ go('truck',{tid:u.id,q:''}); return false; } go('restock',{tid:u.id,q:''}); return false; },
   tab_setup:()=>{ if(!isAdmin()) return false; const u=homeUnit(); V.setup=true; V.setupBy=me(); touchSetup(); V.backTo=''; if(u) go('truck',{tid:u.id,q:'',tab:'truck'}); else go('home'); return false; },
   tab_history:()=>{ const u=homeUnit(); V.setup=false; SS.set('rc3-setup',null); V.backTo='tab'; if(!u){ go('home'); return false; } go('history',{tid:u.id}); return false; },
   tstart:()=>{ V.startOpen=V.tid; },
   tstartx:()=>{ V.startOpen=null; },
-  trestock:()=>{ V.unit=V.tid; ls.set('rc3-unit',V.unit); V.backTo='truck'; if(RS()&&RS().tid===V.tid){ go('truck',{tid:V.tid,q:''}); return false; } go('restock',{tid:V.tid,q:''}); return false; },
+  tneeds:()=>{ V.unit=V.tid; ls.set('rc3-unit',V.unit); V.backTo='truck'; go('restock',{tid:V.tid,q:''}); return false; },
   itemopen:b=>{ const n=node(b.dataset.n); if(!n) return false; Object.assign(V,{screen:'node',nid:n.id,tid:n.truck,edit:false,arm:null,spotSel:null}); render(); window.scrollTo(0,0); return false; },
   tspotdel:b=>{ const tr=truck(V.tid); if(!tr) return; const o=clone(tr); delete o.id; o.spots=(o.spots||[]).filter(x=>x.id!==b.dataset.s); persist('trucks/'+tr.id,o); logChange(tr.id,'Deleted a box on the truck photo'); V.spotSel=null; },
   tab_more:()=>{ V.kitEdit=null; V.setup=false; SS.set('rc3-setup',null); V.backTo=''; go('more'); return false; },
@@ -1543,6 +1495,9 @@ const A={
   blsfilter:b=>{ V.blsShort=!!b.dataset.v; },
   blsedit:()=>{ if(!isAdmin()) return false; if(V.blsEdit) blsLog(); V.blsEdit=!V.blsEdit; },
   blsyn:b=>{ if(!isAdmin()) return false; const v=(blsDoc(b.dataset.t).c||{})[b.dataset.r]; blsSet(b.dataset.t,b.dataset.r,v==null?1:(+v)>=1?0:''); },
+  provreport:()=>{ if(!isAdmin()) return false; V.histFrom=V.backTo; V.backTo='hist'; go('crew'); return false; },
+  crewexport:()=>{ if(isAdmin()) crewExport(); return false; },
+  crewprint:()=>{ if(isAdmin()) crewPrint(); return false; },
   repcrew:()=>{ V.backTo='reports'; go('crew'); return false; },
   replog:()=>{ V.backTo='reports'; go('log'); loadLog(); return false; },
   repneeds:b=>{ V.backTo='reports'; go('restock',{tid:b.dataset.t,q:''}); return false; },
@@ -1587,28 +1542,8 @@ const A={
     const cur=curOf(V.tid); if(cur){ const c=clone(cur); c.crew=crewArr(c.crew); if(!c.crew.includes(n)) c.crew.push(n); setCur(V.tid,c); if(!crewArr(cur.crew).includes(me())) setMe(n); V.addCrew=false; toast(n+' added to this check'); } else if(!V.pick.includes(n)) V.pick=V.pick.concat([n]); },
   togglecrew:()=>{ V.addCrew=!V.addCrew; },
   joincrew:b=>{ const n=b.dataset.v; const c=clone(curOf(V.tid)); c.crew=crewArr(c.crew); if(!c.crew.includes(n)) c.crew.push(n); setCur(V.tid,c); if(!crewArr(curOf(V.tid).crew).includes(me())||!me()) setMe(n); V.addCrew=false; toast(n+' added to this check'); },
-  rsbegin:()=>{ V.rpick=me()&&roster().includes(me())?[me()]:[]; go('rsstart'); return false; },
-  rspick:b=>{ const n=b.dataset.v; V.rpick=(V.rpick||[]).includes(n)?V.rpick.filter(x=>x!==n):(V.rpick||[]).concat([n]); },
-  rsaddname:()=>{ const el=document.getElementById('rsnew'); const n=addToRoster(el.value); if(!n) return false; el.value=''; if(!(V.rpick||[]).includes(n)) V.rpick=(V.rpick||[]).concat([n]); },
-  rsgo:()=>{ const tEl=document.getElementById('rsnew'); const typed=tEl?tEl.value.trim():''; if(typed){ const n=addToRoster(typed); if(n&&!(V.rpick||[]).includes(n)) V.rpick=(V.rpick||[]).concat([n]); }
-    const crew=(V.rpick||[]).slice(); if(me()&&!crew.includes(me())) crew.unshift(me()); if(!crew.length){ toast('Tap who is restocking.'); return false; } if(!crew.includes(me())) setMe(crew[0]);
-    setRS({tid:V.tid,crew,items:{},started:Date.now()}); V.q=''; go('truck'); return false; },
-  rsinc:b=>{ const x=RS(); if(!x) return; x.items=x.items||{}; x.items[b.dataset.n]=(x.items[b.dataset.n]||0)+1; setRS(x); },
-  rsdec:b=>{ const x=RS(); if(!x) return; const k=b.dataset.n; x.items[k]=(x.items[k]||0)-1; if(x.items[k]<=0) delete x.items[k]; setRS(x); },
-  rsreview:()=>{ go('rsreview'); return false; },
-  rsmore:()=>{ go('truck'); return false; },
-  rscancel:()=>{ if(V.arm!=='rscancel'){ V.arm='rscancel'; return; } V.arm=null; setRS(null); toast('Restock cancelled'); go('truck'); return false; },
-  rssave:()=>{ const x=RS(); if(!x) return; const t=truck(x.tid); const by=me()||crewArr(x.crew)[0]||''; const now=Date.now();
-    const items=Object.entries(x.items||{}).filter(([id,q])=>q>0).map(([id,q])=>{ const n=node(id); return {node:id,name:n?n.name:'Item',path:pathText(id),qty:q,by}; });
-    if(!items.length){ toast('Nothing picked yet.'); return false; }
-    const rec={truck:x.tid,truckName:t?t.name:'',ts:now,started:x.started,crew:crewArr(x.crew),run:x.run||'',items,by};
-    persist('restocks/'+x.tid+'_'+now,rec);
-    const cur=curOf(x.tid);
-    if(cur){ const c=clone(cur); let ch=false; items.forEach(it=>{ if(c.res&&c.res[it.node]==='fail'){ c.res[it.node]='pass'; if(c.have) delete c.have[it.node]; c.restocked=(c.restocked||[]).concat([{node:it.node,name:it.name,path:it.path,qty:it.qty,t:now,by,run:x.run||''}]); ch=true; } }); if(ch) setCur(x.tid,c); }
-    else { const k=checksOf(x.tid)[0]; if(k){ const rc=clone(k); const kid=rc.id; delete rc.id; let ch=false; (rc.failed||[]).forEach(f=>{ const hit=items.find(it=>it.node===f.node); if(hit&&!f.restocked){ f.restocked=true; ch=true; rc.restocked=(rc.restocked||[]).concat([{node:f.node,name:f.name,path:f.path,qty:hit.qty,t:now,by,run:x.run||''}]); } }); if(ch) persist('checks/'+kid,rc); } }
-    setRS(null); toast('Restock saved: '+items.reduce((a,b)=>a+b.qty,0)+' items'); go('truck',{tid:x.tid,tab:'history'}); return false; },
   setme:b=>{ setMe(b.dataset.v); toast('This phone is now '+b.dataset.v); },
-  back:()=>{ const s=V.screen; if(s==='restock'&&V.backTo!=='reports'){ V.backTo=''; go('truck',{tid:V.tid,q:''}); return false; } if(s==='kits'){ if(V.kitEdit&&!(V.kitBack==='node'&&V.kitNid)){ V.kitEdit=null; V.kitQ=''; render(); return false; } V.kitEdit=null; V.kitQ=''; if(V.kitBack==='node'&&V.kitNid){ V.kitBack=''; openNode(V.kitNid); return false; } V.kitBack=''; V.setup=false; SS.set('rc3-setup',null); go('more'); return false; } if(s==='bls'){ blsLog(); V.blsEdit=false; } if(s==='reqpick'){ openNode(V.nid); return false; } if(s==='reqlink'){ const n=node(V.linkId); V.linkId=null; if(n) openNode(n.id); else go('truck'); return false; } if(s==='reqtruck'){ V.placeFor=null; V.aliasFor=null; go('truck'); return false; } if(['log','crew','restock','history','bls'].includes(s)&&V.backTo==='reports'){ V.backTo=''; go('reports'); return false; } if(['reports','history','bls','crew','log','access'].includes(s)||(s==='trucks'&&V.fromMore)){ V.backTo=''; V.fromMore=false; if(s==='trucks'||s==='access'){ V.setup=false; } go('more'); return false; } if(['pin','roster','trucks','gate','restock'].includes(s)){ V.backTo=''; go('home'); return false; } if(s==='rsstart'){ go('restock'); return false; } if(s==='rsreview'){ go('truck'); return false; } if(s==='node'){ const n=node(V.nid); if(n&&n.parent) openNode(n.parent); else go('truck',{tid:n?n.truck:V.tid}); } else if(s==='move'){ V.moveId=null; V.screen=V.moveFrom||'truck'; render(); } else if(s==='addcomp') go('truck'); else go('home',{q:''}); return false; },
+  back:()=>{ const s=V.screen; if(s==='crew'&&V.backTo==='hist'){ V.backTo=V.histFrom||''; go('history',{tid:V.tid}); return false; } if(s==='restock'&&V.backTo!=='reports'){ V.backTo=''; go('truck',{tid:V.tid,q:''}); return false; } if(s==='kits'){ if(V.kitEdit&&!(V.kitBack==='node'&&V.kitNid)){ V.kitEdit=null; V.kitQ=''; render(); return false; } V.kitEdit=null; V.kitQ=''; if(V.kitBack==='node'&&V.kitNid){ V.kitBack=''; openNode(V.kitNid); return false; } V.kitBack=''; V.setup=false; SS.set('rc3-setup',null); go('more'); return false; } if(s==='bls'){ blsLog(); V.blsEdit=false; } if(s==='reqpick'){ openNode(V.nid); return false; } if(s==='reqlink'){ const n=node(V.linkId); V.linkId=null; if(n) openNode(n.id); else go('truck'); return false; } if(s==='reqtruck'){ V.placeFor=null; V.aliasFor=null; go('truck'); return false; } if(['log','crew','restock','history','bls'].includes(s)&&V.backTo==='reports'){ V.backTo=''; go('reports'); return false; } if(['reports','history','bls','crew','log','access'].includes(s)||(s==='trucks'&&V.fromMore)){ V.backTo=''; V.fromMore=false; if(s==='trucks'||s==='access'){ V.setup=false; } go('more'); return false; } if(['pin','roster','trucks','gate','restock'].includes(s)){ V.backTo=''; go('home'); return false; }  if(s==='node'){ const n=node(V.nid); if(n&&n.parent) openNode(n.parent); else go('truck',{tid:n?n.truck:V.tid}); } else if(s==='move'){ V.moveId=null; V.screen=V.moveFrom||'truck'; render(); } else if(s==='addcomp') go('truck'); else go('home',{q:''}); return false; },
   open:b=>{ openNode(b.dataset.n); return false; },
   tab:b=>{ V.tab=b.dataset.v; V.finishArm=false; },
   clearq:()=>{ V.q=''; render(); const el=document.getElementById('q'); if(el) el.focus(); return false; },
@@ -1639,14 +1574,14 @@ const A={
     const crew=V.pick.slice(); const miles=document.getElementById('miles').value.trim();
     if(!crew.length){ toast('Tap who is doing the check, or type a name.'); return false; }
     if(me()&&!crew.includes(me())) crew.unshift(me()); if(!crew.includes(me())) setMe(crew[0]);
-    setCur(V.tid,{started:Date.now(),crew,miles,res:{},have:{},by:{},restocked:[]}); V.pick=[]; V.pickTouched=0; toast('Check started. Open a compartment to begin.'); },
+    setCur(V.tid,{started:Date.now(),crew,miles,res:{},have:{},by:{},restocked:[]}); V.pick=[]; V.pickTouched=0; V.startOpen=null; toast('Check started. Open a compartment to begin.'); },
   discard:()=>{ if(V.arm!=='discard'){ V.arm='discard'; return; } V.arm=null; setCur(V.tid,null); toast('Check discarded'); },
   finish:()=>{ if(!V.finishArm){ V.finishArm=true; return; }
     const tid=V.tid,t=truck(tid),cur=curOf(tid); const items=truckItems(tid); const s=stats(items,cur); const failed=failedList(tid,cur);
     const credit={}; Object.values(cur.by||{}).forEach(n=>credit[n]=(credit[n]||0)+1);
     const rec={truck:tid,truckName:t.name,ts:Date.now(),started:cur.started,crew:crewArr(cur.crew),miles:cur.miles||'',total:s.total,pass:s.pass,notChecked:s.left,failed,restocked:cur.restocked||[],credit};
     persist('checks/'+tid+'_'+rec.ts,rec); setCur(tid,null); V.finishArm=false;
-    if(failed.length){ go('restock',{tid}); toast('Check saved. Here is what\'s needed.'); } else { toast('Check saved. '+t.name+' is ready.'); go('home'); return false; } },
+    if(failed.length){ go('restock',{tid}); toast('Check saved. Here is what\'s missing.'); } else { toast('Check saved. '+t.name+' is ready.'); go('home'); return false; } },
   res:b=>{ const n=node(b.dataset.n); const cur=clone(curOf(n.truck)); cur.res=cur.res||{}; cur.have=cur.have||{}; cur.by=cur.by||{}; const v=b.dataset.v; const who=me()||crewArr(cur.crew)[0]||'';
     if(!v||cur.res[n.id]===v){ delete cur.res[n.id]; delete cur.have[n.id]; delete cur.by[n.id]; } else { if(who) cur.by[n.id]=who; cur.res[n.id]=v; if(v==='fail'&&n.type==='count'&&cur.have[n.id]==null) cur.have[n.id]=Math.max(0,(+n.par||0)-1); if(v==='pass') delete cur.have[n.id]; }
     setCur(n.truck,cur); },
@@ -1654,10 +1589,10 @@ const A={
   passall:()=>{ const n=node(V.nid); const cur=clone(curOf(n.truck)); cur.res=cur.res||{}; cur.by=cur.by||{}; const who=me()||crewArr(cur.crew)[0]||''; itemsUnder(n.id).forEach(it=>{ if(!cur.res[it.id]){ cur.res[it.id]='pass'; if(who) cur.by[it.id]=who; } }); setCur(n.truck,cur); },
   restock:b=>{ const n=node(b.dataset.n); const tid=V.tid;
     if(b.dataset.src==='cur'){ const cur=clone(curOf(tid)); const qty=n?needOf(n,cur):1; cur.res[b.dataset.n]='pass'; if(cur.have) delete cur.have[b.dataset.n];
-      cur.restocked=(cur.restocked||[]).concat([{node:b.dataset.n,name:n?n.name:'Item',path:pathText(b.dataset.n),qty,t:Date.now(),by:me()||crewText(cur.crew)}]); setCur(tid,cur); toast((n?n.name:'Item')+' restocked'); }
+      cur.restocked=(cur.restocked||[]).concat([{node:b.dataset.n,name:n?n.name:'Item',path:pathText(b.dataset.n),qty,t:Date.now(),by:me()||crewText(cur.crew)}]); setCur(tid,cur); toast((n?n.name:'Item')+' marked fixed'); }
     else { const k=checksOf(tid)[0]; if(!k) return; const rec=clone(k); const id=rec.id; delete rec.id; const f=rec.failed[+b.dataset.i]; f.restocked=true;
-      rec.restocked=(rec.restocked||[]).concat([{node:f.node,name:f.name,path:f.path,qty:f.need,t:Date.now(),by:me()||crewText(rec.crew)}]); persist('checks/'+id,rec); toast(f.name+' restocked'); } },
-  copyneeds:()=>{ const t=truck(V.tid); const L=needsList(V.tid).filter(x=>!x.done); const txt=[t.name+' needed · '+new Date().toLocaleDateString()].concat(L.map(x=>'- '+x.name+(x.type==='count'?' × '+x.need:' (fix/replace)')+' ['+x.path+']')).join('\n');
+      rec.restocked=(rec.restocked||[]).concat([{node:f.node,name:f.name,path:f.path,qty:f.need,t:Date.now(),by:me()||crewText(rec.crew)}]); persist('checks/'+id,rec); toast(f.name+' marked fixed'); } },
+  copyneeds:()=>{ const t=truck(V.tid); const L=needsList(V.tid).filter(x=>!x.done); const txt=[t.name+' missing or failed · '+new Date().toLocaleDateString()].concat(L.map(x=>'- '+x.name+(x.type==='count'?' × '+x.need:' (fix/replace)')+' ['+x.path+']')).join('\n');
     const box=document.getElementById('copybox'); const sel=()=>{ box.hidden=false; box.value=txt; box.select(); toast('Select and copy the list below'); };
     try{ navigator.clipboard.writeText(txt).then(()=>toast('List copied'),sel); }catch(e){ sel(); } return false; },
   photo:b=>{ V.photoKey=b.dataset.k; document.getElementById('photosheet').hidden=false; return false; },
@@ -1675,7 +1610,7 @@ const A={
   install:()=>{ if(installEvt){ installEvt.prompt(); installEvt=null; } },
   hideinstall:()=>{ ls.set('rc3-hideinstall',true); }
 };
-const ARMED=['kitrem','kitdel','plocdel','customdel','del','discard','tdel','photodel','rscancel','accremove','accrevoke','signout'];
+const ARMED=['kitrem','kitdel','plocdel','customdel','del','discard','tdel','photodel','accremove','accrevoke','signout'];
 const SETUP_ONLY=['kitcreate','kitnew','kitadditem','kitaddown','kitrem','kitdel','kitplace','quickadd','quickown','placefor','plocadd','plocdel','placeskip','aliasedit','aliassave','customadd','customdel','reqpick','reqadd','reqlink','reqlinkset','reqtruck','addcomp','savecomp','addchild','up','del','move','moveto','photo','photodel','spotsel','spotdel','spotnew','tspotdel','tmove','tdel','tadd','manage','pinpage','savepin','rosterpage','rosteradd','rosterdel'];
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
@@ -1683,10 +1618,10 @@ document.addEventListener('click',e=>{
   if(!V.setup&&SETUP_ONLY.includes(act)){ toast('That is part of Truck setup.'); return; } if(act!=='finish'&&act!=='discard') V.finishArm=false;
   const r=A[act]&&A[act](b,e); if(r!==false) render();
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.id==='sicode'||e.target.id==='siname')){ A.signin(); } if(e.key==='Enter'&&e.target.id==='rsnew'){ A.rsaddname(); render(); } if(e.key==='Enter'&&e.target.id==='crewnew'){ A.crewadd(); render(); } if(e.key==='Enter'&&e.target.id==='gpin'&&!document.getElementById('gpin2')){ if(A.entersetup()!==false) render(); } if(e.key==='Enter'&&e.target.id==='q') e.target.blur(); if(e.key==='Enter'&&e.target.id==='newname'){ A.addchild(); render(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.id==='sicode'||e.target.id==='siname')){ A.signin(); } if(e.key==='Enter'&&e.target.id==='crewnew'){ A.crewadd(); render(); } if(e.key==='Enter'&&e.target.id==='gpin'&&!document.getElementById('gpin2')){ if(A.entersetup()!==false) render(); } if(e.key==='Enter'&&e.target.id==='q') e.target.blur(); if(e.key==='Enter'&&e.target.id==='newname'){ A.addchild(); render(); } });
 document.addEventListener('input',e=>{ if(e.target.dataset.inp==='q'){ V.q=e.target.value; render(); } if(e.target.dataset.inp==='reqq'){ V.reqQ=e.target.value; render(); } if(e.target.dataset.inp==='addq'){ V.addQ=e.target.value; render(); } if(e.target.dataset.inp==='kitq'){ V.kitQ=e.target.value; render(); } });
 document.addEventListener('change',e=>{ if(e.target.id==='gname'){ const nw=document.getElementById('gnew'); if(nw) nw.hidden=e.target.value!=='__new'; return; }
-  const t=e.target,k=t.dataset.chg; if(!k) return; if(k==='kitname'||k==='kitqty'){ if(!isAdmin()) return; const L=clone(kitDefs()); const kd=L.find(x=>x.id===t.dataset.k); if(!kd) return; if(k==='kitname'){ const v=t.value.trim(); if(v&&v!==kd.name){ logChange('','Renamed kit "'+kd.name+'" to "'+v+'"'); kd.name=v; allNodes().filter(n=>n.kit===kd.id).forEach(n=>{ n.name=v; saveNode(n); }); } } else { const c=kd.contents.find(x=>x.r===t.dataset.r); const v=Math.max(1,parseInt(t.value)||1); if(c&&c.q!==v){ c.q=v; logChange('','Kit "'+kd.name+'": '+((reqById(c.r)||{}).official||'item')+' now '+v+' per kit'); } } persist('meta/kits',{items:L}); render(); return; } if(k==='bls'){ if(isAdmin()){ blsSet(t.dataset.t,t.dataset.r,t.value.trim()); } return; } if(k==='rsrun'){ const x=RS(); if(x){ x.run=t.value.trim(); setRS(x); } return; } if(!V.setup){ render(); return; } touchSetup();
+  const t=e.target,k=t.dataset.chg; if(!k) return; if(k==='kitname'||k==='kitqty'){ if(!isAdmin()) return; const L=clone(kitDefs()); const kd=L.find(x=>x.id===t.dataset.k); if(!kd) return; if(k==='kitname'){ const v=t.value.trim(); if(v&&v!==kd.name){ logChange('','Renamed kit "'+kd.name+'" to "'+v+'"'); kd.name=v; allNodes().filter(n=>n.kit===kd.id).forEach(n=>{ n.name=v; saveNode(n); }); } } else { const c=kd.contents.find(x=>x.r===t.dataset.r); const v=Math.max(1,parseInt(t.value)||1); if(c&&c.q!==v){ c.q=v; logChange('','Kit "'+kd.name+'": '+((reqById(c.r)||{}).official||'item')+' now '+v+' per kit'); } } persist('meta/kits',{items:L}); render(); return; } if(k==='bls'){ if(isAdmin()){ blsSet(t.dataset.t,t.dataset.r,t.value.trim()); } return; } if(!V.setup){ render(); return; } touchSetup();
   if(k==='tname'){ const tr=truck(t.dataset.t); if(tr){ const o=clone(tr); delete o.id; o.name=t.value.trim()||tr.name; if(o.name!==tr.name){ persist('trucks/'+tr.id,o); logChange(tr.id,'Renamed truck '+tr.name+' to '+o.name); } } render(); return; }
   if(k==='tspotnode'){ const tr=truck(t.dataset.t); if(tr){ const o=clone(tr); delete o.id; o.spots=(o.spots||[]).map(x=>x.id===t.dataset.s?Object.assign({},x,{node:t.value}):x); persist('trucks/'+tr.id,o); if(t.value){ const kk=node(t.value); logChange(tr.id,'Linked a box on the truck photo to "'+(kk?kk.name:'')+'"'); V.spotSel=null; } } render(); return; }
   if(k==='spotnode'){ const n=node(V.nid); n.spots=(n.spots||[]).map(s=>s.id===t.dataset.s?Object.assign({},s,{node:t.value}):s); saveNode(n); if(t.value){ const kk=node(t.value); logChange(n.truck,'Linked a box on the photo of '+fullPath(n.id)+' to "'+(kk?kk.name:'')+'"'); V.spotSel=null; } render(); return; }
