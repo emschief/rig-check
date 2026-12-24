@@ -563,6 +563,8 @@ h1{letter-spacing:.005em}
 .haveflag{display:inline-block;justify-self:start;font-size:14px;font-weight:700;color:#B45309}
 @media (prefers-color-scheme: dark){.haveflag{color:#FBBF24}}
 .haveflag.ok{color:var(--muted)}
+#printrep{display:none}
+@media print{body{background:#fff!important;color:#000!important;padding:0!important}body>*:not(#printrep){display:none!important}#printrep{display:block;font-family:sans-serif;color:#000}#printrep h1{font-size:22px;margin:0 0 4px}#printrep table{border-collapse:collapse;width:100%}#printrep th,#printrep td{border:1px solid #666;padding:6px 10px;text-align:left}}
 </style>
 </head><body>
 <div class="wrap" id="app"><div class="loading">Loading trucks…</div></div>
@@ -850,7 +852,7 @@ function homeView(){
   return homeList(); return '<div class="whoami">Signed in as <b>'+esc(me())+'</b>'+(who()&&who().role!=='crew'?' ('+who().role+')':'')+' · <button data-act="signout">'+(V.arm==='signout'?'Tap again to sign out':'Sign out')+'</button></div>';
 }
 function ago(ts){ const m=Math.round((Date.now()-ts)/60000); if(m<60) return m<2?'just now':m+' min ago'; const h=Math.round(m/60); if(h<24) return h+' hr ago'; const d=Math.round(h/24); return d===1?'yesterday':d+' days ago'; }
-function tabNow(){ const sc=V.screen; if(V.setup) return 'setup'; if(sc==='home') return 'home'; if(sc==='history') return V.backTo==='tab'?'history':'more'; if(['truck','node','move','restock','rsstart','rsreview'].includes(sc)) return 'home';
+function tabNow(){ const sc=V.screen; if(V.setup) return 'setup'; if(sc==='home') return 'home'; if(sc==='history') return V.backTo==='tab'?'history':'more'; if(sc==='crew'&&V.backTo==='hist') return V.histFrom==='tab'?'history':'more'; if(['truck','node','move','restock','rsstart','rsreview'].includes(sc)) return 'home';
   if(['restock','rsstart','rsreview'].includes(sc)) return 'restock'; if((sc==='truck'||sc==='node')&&rsOn(V.tid)) return 'restock';
   if(sc==='truck'||sc==='node'||sc==='move') return 'check'; return 'more'; }
 function tabBar(){ const cur=tabNow(); const u=homeUnit(); const open=u?needsList(u.id).filter(x=>!x.done).length:0;
@@ -1217,15 +1219,44 @@ function logView(){
     body=L.length?'<div class="card" style="padding:6px 12px">'+L.map(x=>'<div class="logrow"><span class="when">'+new Date(x.t).toLocaleDateString([], {month:'short',day:'numeric'})+' '+fmtT(x.t)+'</span><span>'+esc(x.text)+'</span><span class="who">'+esc(x.by)+(x.tn&&!V.logTruck?' · '+esc(x.tn):'')+'</span></div>').join('')+'</div>':'<div class="card empty"><b>No changes yet.</b><span class="muted">Every change made in truck setup is listed here.</span></div>'; }
   return topbar('Change log',V.backTo==='reports'?'Reports':V.setup?'Setup':'Home')+'<div class="stack">'+filt+body+'</div>';
 }
-function crewPage(){
-  const days=V.creditDays; const since=days?Date.now()-days*864e5:0;
-  const K=list('checks/').filter(k=>k.ts>=since).sort((a,b)=>b.ts-a.ts);
+function crewTally(K,since){
   const tally={}; const T0=n=>tally[n]=tally[n]||{checks:0,items:0,rs:0};
   K.forEach(k=>{ const cr=crewArr(k.crew); cr.forEach(n=>{ T0(n); tally[n].checks++; }); Object.entries(k.credit||{}).forEach(([n,c])=>{ T0(n); tally[n].items+=c; }); });
   list('restocks/').filter(k=>k.ts>=since).forEach(k=>crewArr(k.crew).forEach(n=>{ T0(n); tally[n].rs++; }));
   const names=Object.keys(tally).sort((a,b)=>(tally[b].checks+tally[b].rs)-(tally[a].checks+tally[a].rs)||a.localeCompare(b));
+  return {tally,names};
+}
+function crewRows(){
+  const days=V.creditDays; const since=days?Date.now()-days*864e5:0;
+  const {tally}=crewTally(list('checks/').filter(k=>k.ts>=since),since);
+  const all=new Set(roster().concat(Object.keys(tally)));
+  const rows=[...all].map(n=>[n,tally[n]?tally[n].checks:0]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const span=days?new Date(since).toLocaleDateString()+' to '+new Date().toLocaleDateString():'All time, as of '+new Date().toLocaleDateString();
+  return {rows,span,days};
+}
+function crewCSV(){
+  const {rows,span}=crewRows();
+  const cell=v=>{ let x=String(v); if(/^[=+@-]/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; };
+  return [['Rig checks by provider',''],[span,''],['Provider','Rig checks']].concat(rows).map(r=>r.map(cell).join(',')).join('\r\n');
+}
+function crewExport(){
+  const url=URL.createObjectURL(new Blob(['\ufeff'+crewCSV()],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a'); a.href=url; a.download='rig-checks-by-provider-'+dayKey()+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function crewPrint(){
+  const {rows,span}=crewRows();
+  let el=document.getElementById('printrep'); if(el) el.remove();
+  el=document.createElement('div'); el.id='printrep';
+  el.innerHTML='<h1>Rig checks by provider</h1><p>'+esc(span)+'</p><table><thead><tr><th>Provider</th><th>Rig checks</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>';
+  document.body.appendChild(el); window.print();
+}
+function crewPage(){
+  const days=V.creditDays; const since=days?Date.now()-days*864e5:0;
+  const K=list('checks/').filter(k=>k.ts>=since).sort((a,b)=>b.ts-a.ts);
+  const {tally,names}=crewTally(K,since);
   const seg='<div class="seg2" role="group">'+[[7,'7 days'],[30,'30 days'],[90,'90 days'],[0,'All time']].map(([d,l])=>'<button data-act="creditdays" data-v="'+d+'" aria-pressed="'+(days===d)+'">'+l+'</button>').join('')+'</div>';
-  return topbar('Crew credit',V.backTo==='reports'?'Reports':'Home')+'<div class="stack">'+seg+
+  const tools=isAdmin()?'<div class="row" style="gap:10px"><button class="btn primary" data-act="crewexport">Export spreadsheet</button><button class="btn" data-act="crewprint">Print</button></div>':'';
+  return topbar('Crew credit',V.backTo==='reports'?'Reports':V.backTo==='hist'?'History':'Home')+'<div class="stack">'+seg+tools+
     '<div class="card"><div class="credit"><div class="lbl"><span>Crew member</span><span>Rig checks</span><span>Restocks</span><span>Items</span></div>'+(names.length?names.map(n=>'<div><b>'+esc(n)+'</b><span class="mono">'+tally[n].checks+'</span><span class="mono">'+tally[n].rs+'</span><span class="mono muted">'+tally[n].items+'</span></div>').join(''):'<p class="muted">No checks or restocks in this time.</p>')+'</div></div>'+
     (K.length?'<div class="lbl">Recent checks</div><div class="card" style="padding:6px 12px">'+K.slice(0,30).map(k=>'<div class="logrow"><span class="when">'+new Date(k.ts).toLocaleDateString([], {month:'short',day:'numeric'})+' '+fmtT(k.ts)+'</span><span><b>'+esc(k.truckName||'')+'</b> · '+esc(crewText(k.crew)||'—')+'</span><span class="who">'+(k.credit?Object.entries(k.credit).map(([n,c])=>esc(n)+' '+c).join(' · '):'')+'</span></div>').join('')+'</div>':'')+'</div>';
 }
@@ -1272,8 +1303,9 @@ function restockHub(){
 }
 function historyPage(){
   const t=truck(V.tid); if(!t) return homeView();
-  if(V.backTo==='tab') return tabHead('History')+historyView(t)+unitSheet();
-  return topbar('History · '+t.name,V.backTo==='reports'?'Reports':'More')+historyView(t);
+  const rep=isAdmin()?'<button class="btn wide" data-act="provreport" style="margin-bottom:12px">'+ico('people')+' Rig checks by provider · export or print</button>':'';
+  if(V.backTo==='tab') return tabHead('History')+rep+historyView(t)+unitSheet();
+  return topbar('History · '+t.name,V.backTo==='reports'?'Reports':'More')+rep+historyView(t);
 }
 function nodeThumb(n){ return n.photo?thumbOf(n.photo.file):''; }
 function truckBody(t){
@@ -1543,6 +1575,9 @@ const A={
   blsfilter:b=>{ V.blsShort=!!b.dataset.v; },
   blsedit:()=>{ if(!isAdmin()) return false; if(V.blsEdit) blsLog(); V.blsEdit=!V.blsEdit; },
   blsyn:b=>{ if(!isAdmin()) return false; const v=(blsDoc(b.dataset.t).c||{})[b.dataset.r]; blsSet(b.dataset.t,b.dataset.r,v==null?1:(+v)>=1?0:''); },
+  provreport:()=>{ if(!isAdmin()) return false; V.histFrom=V.backTo; V.backTo='hist'; go('crew'); return false; },
+  crewexport:()=>{ if(isAdmin()) crewExport(); return false; },
+  crewprint:()=>{ if(isAdmin()) crewPrint(); return false; },
   repcrew:()=>{ V.backTo='reports'; go('crew'); return false; },
   replog:()=>{ V.backTo='reports'; go('log'); loadLog(); return false; },
   repneeds:b=>{ V.backTo='reports'; go('restock',{tid:b.dataset.t,q:''}); return false; },
@@ -1608,7 +1643,7 @@ const A={
     else { const k=checksOf(x.tid)[0]; if(k){ const rc=clone(k); const kid=rc.id; delete rc.id; let ch=false; (rc.failed||[]).forEach(f=>{ const hit=items.find(it=>it.node===f.node); if(hit&&!f.restocked){ f.restocked=true; ch=true; rc.restocked=(rc.restocked||[]).concat([{node:f.node,name:f.name,path:f.path,qty:hit.qty,t:now,by,run:x.run||''}]); } }); if(ch) persist('checks/'+kid,rc); } }
     setRS(null); toast('Restock saved: '+items.reduce((a,b)=>a+b.qty,0)+' items'); go('truck',{tid:x.tid,tab:'history'}); return false; },
   setme:b=>{ setMe(b.dataset.v); toast('This phone is now '+b.dataset.v); },
-  back:()=>{ const s=V.screen; if(s==='restock'&&V.backTo!=='reports'){ V.backTo=''; go('truck',{tid:V.tid,q:''}); return false; } if(s==='kits'){ if(V.kitEdit&&!(V.kitBack==='node'&&V.kitNid)){ V.kitEdit=null; V.kitQ=''; render(); return false; } V.kitEdit=null; V.kitQ=''; if(V.kitBack==='node'&&V.kitNid){ V.kitBack=''; openNode(V.kitNid); return false; } V.kitBack=''; V.setup=false; SS.set('rc3-setup',null); go('more'); return false; } if(s==='bls'){ blsLog(); V.blsEdit=false; } if(s==='reqpick'){ openNode(V.nid); return false; } if(s==='reqlink'){ const n=node(V.linkId); V.linkId=null; if(n) openNode(n.id); else go('truck'); return false; } if(s==='reqtruck'){ V.placeFor=null; V.aliasFor=null; go('truck'); return false; } if(['log','crew','restock','history','bls'].includes(s)&&V.backTo==='reports'){ V.backTo=''; go('reports'); return false; } if(['reports','history','bls','crew','log','access'].includes(s)||(s==='trucks'&&V.fromMore)){ V.backTo=''; V.fromMore=false; if(s==='trucks'||s==='access'){ V.setup=false; } go('more'); return false; } if(['pin','roster','trucks','gate','restock'].includes(s)){ V.backTo=''; go('home'); return false; } if(s==='rsstart'){ go('restock'); return false; } if(s==='rsreview'){ go('truck'); return false; } if(s==='node'){ const n=node(V.nid); if(n&&n.parent) openNode(n.parent); else go('truck',{tid:n?n.truck:V.tid}); } else if(s==='move'){ V.moveId=null; V.screen=V.moveFrom||'truck'; render(); } else if(s==='addcomp') go('truck'); else go('home',{q:''}); return false; },
+  back:()=>{ const s=V.screen; if(s==='crew'&&V.backTo==='hist'){ V.backTo=V.histFrom||''; go('history',{tid:V.tid}); return false; } if(s==='restock'&&V.backTo!=='reports'){ V.backTo=''; go('truck',{tid:V.tid,q:''}); return false; } if(s==='kits'){ if(V.kitEdit&&!(V.kitBack==='node'&&V.kitNid)){ V.kitEdit=null; V.kitQ=''; render(); return false; } V.kitEdit=null; V.kitQ=''; if(V.kitBack==='node'&&V.kitNid){ V.kitBack=''; openNode(V.kitNid); return false; } V.kitBack=''; V.setup=false; SS.set('rc3-setup',null); go('more'); return false; } if(s==='bls'){ blsLog(); V.blsEdit=false; } if(s==='reqpick'){ openNode(V.nid); return false; } if(s==='reqlink'){ const n=node(V.linkId); V.linkId=null; if(n) openNode(n.id); else go('truck'); return false; } if(s==='reqtruck'){ V.placeFor=null; V.aliasFor=null; go('truck'); return false; } if(['log','crew','restock','history','bls'].includes(s)&&V.backTo==='reports'){ V.backTo=''; go('reports'); return false; } if(['reports','history','bls','crew','log','access'].includes(s)||(s==='trucks'&&V.fromMore)){ V.backTo=''; V.fromMore=false; if(s==='trucks'||s==='access'){ V.setup=false; } go('more'); return false; } if(['pin','roster','trucks','gate','restock'].includes(s)){ V.backTo=''; go('home'); return false; } if(s==='rsstart'){ go('restock'); return false; } if(s==='rsreview'){ go('truck'); return false; } if(s==='node'){ const n=node(V.nid); if(n&&n.parent) openNode(n.parent); else go('truck',{tid:n?n.truck:V.tid}); } else if(s==='move'){ V.moveId=null; V.screen=V.moveFrom||'truck'; render(); } else if(s==='addcomp') go('truck'); else go('home',{q:''}); return false; },
   open:b=>{ openNode(b.dataset.n); return false; },
   tab:b=>{ V.tab=b.dataset.v; V.finishArm=false; },
   clearq:()=>{ V.q=''; render(); const el=document.getElementById('q'); if(el) el.focus(); return false; },
