@@ -1065,10 +1065,9 @@ function containersOf(tid){ const out=[]; const walk=(id,d)=>{ kidsOf(id).filter
 const reqSkipped=(tid,rid)=>!!((blsDoc(tid).skip||{})[rid]);
 function reqStatus(tid,it){ const pl=reqPlacedQty(tid,it); const has=reqHas(tid,it);
   if(reqSkipped(tid,it.id)&&!has) return 'skip'; if(it.opt) return has?'ok':'opt'; if(!has) return 'no'; return pl>=Math.max(1,it.req)?'ok':'part'; }
-const haveTotal=it=>trucks().reduce((a,t)=>a+reqPlacedQty(t.id,it),0);
-const haveLoose=it=>{ const h=STATE_HAVE[it.id]; if(!h) return false; return h===true?!trucks().some(t=>reqHas(t.id,it)):haveTotal(it)<h; };
-function haveNote(it){ const h=STATE_HAVE[it.id]; if(!h) return ''; if(h===true) return haveLoose(it)?'We have this · not placed on any truck':''; const n=haveTotal(it); return 'We have '+h+' · '+n+' placed'+(n<h?' · '+(h-n)+' not placed':n>h?' · '+(n-h)+' more than we have':''); }
-const haveLooseList=()=>blsAll().filter(haveLoose);
+const haveLoose=(tid,it)=>{ const h=STATE_HAVE[it.id]; if(!h||(reqSkipped(tid,it.id)&&!reqHas(tid,it))) return false; return h===true?!reqHas(tid,it):reqPlacedQty(tid,it)<h; };
+const haveLooseList=tid=>blsAll().filter(it=>haveLoose(tid,it));
+function haveNote(tid,it){ const h=STATE_HAVE[it.id]; if(!h) return ''; if(h===true) return haveLoose(tid,it)?'We have this · not placed on this truck':''; if(reqSkipped(tid,it.id)&&!reqHas(tid,it)) return ''; const n=reqPlacedQty(tid,it); return 'We have '+h+' · '+n+' placed on this truck'+(n<h?' · '+(h-n)+' not placed':n>h?' · '+(n-h)+' extra':''); }
 
 function placeView(){
   const t=truck(V.tid); if(!t) return homeView(); const C=containersOf(t.id); const L=blsAll();
@@ -1082,7 +1081,7 @@ function placeView(){
     const a=aliasMap()[it.id];
     return '<div class="pcard '+st+'" id="pc-'+it.id+'"><div class="hd"><b>'+esc(a||it.official||it.name)+(a?'<span class="off">'+esc(it.official)+'</span>':'')+'</b><span class="st">'+(it.opt&&st!=='skip'&&st!=='opt'?'Optional · ':'')+stTxt+'</span></div>'+
       (!it.opt&&!it.yn?'<span class="muted" style="font-size:14px">Required on the truck: <b>'+it.req+'</b></span>':it.yn&&!it.opt?'<span class="muted" style="font-size:14px">Required: yes (pass/fail)</span>':'')+
-      (haveNote(it)?'<span class="haveflag'+(haveLoose(it)?'':' ok')+'">'+haveNote(it)+'</span>':'')+
+      (haveNote(t.id,it)?'<span class="haveflag'+(haveLoose(t.id,it)?'':' ok')+'">'+haveNote(t.id,it)+'</span>':'')+
       reqKitUses(t.id,it.id).map(u=>'<div class="ploc kit"><span><span class="kitb">Kit</span>'+esc(u.kit.name)+' ×'+u.kits+' · '+esc(fullPath(u.node.parent).replace(t.name+' › ',''))+'</span><span>'+u.qty+' ('+u.per+' each)</span></div>').join('')+
       Lk.map(n=>'<div class="ploc"><span>'+esc(fullPath(n.parent).replace(t.name+' › ',''))+'</span>'+(n.type==='count'?'<input id="pq_'+n.id+'" class="sinp" type="number" min="0" inputmode="numeric" data-chg="par" data-n="'+esc(n.id)+'" value="'+(+n.par||0)+'" aria-label="How many in '+esc(fullPath(n.parent))+'">':'<span class="muted" style="font-size:13px">✓</span>')+'<button class="x" data-act="plocdel" data-n="'+esc(n.id)+'" aria-label="Remove from '+esc(fullPath(n.parent))+'">'+(V.arm==='pl'+n.id?'?':'×')+'</button></div>').join('')+
       (open?'<div class="cpick"><span class="lbl">Where is it? Tap a compartment or bag</span>'+C.map(c=>'<button class="d'+Math.min(3,c.d)+'" data-act="plocadd" data-c="'+esc(c.n.id)+'" data-r="'+it.id+'">'+esc((c.n.code?c.n.code+' ':'')+c.n.name)+'<small>'+esc(c.d?(c.n.label||'Bag'):LOC_NAME[c.n.loc]||'')+'</small></button>').join('')+'<button data-act="placefor" data-r="" style="text-align:center;color:var(--muted)">Cancel</button></div>':'')+
@@ -1092,7 +1091,7 @@ function placeView(){
       (it.custom?'<button class="btn small danger" data-act="customdel" data-r="'+it.id+'">'+(V.arm==='cd'+it.id?'Tap again to delete':'Delete from list')+'</button>':'')+'</div>'+
       (V.aliasFor===it.id?'<div class="aliasrow"><input id="aliasin" class="sinp" placeholder="'+esc(STATE_ALIAS[it.id]?'Master list: '+STATE_ALIAS[it.id]:'e.g. Tylenol')+'" value="'+esc(agencyAlias()[it.id]||'')+'" autocomplete="off"><button class="btn small primary" data-act="aliassave" data-r="'+it.id+'">Save</button></div><span class="hint">Your nickname shows big everywhere, with the official name under it, and works in search. It applies to every truck'+(STATE_ALIAS[it.id]?' and replaces the master list\'s common name for your agency. Leave it empty to use "'+esc(STATE_ALIAS[it.id])+'"':'')+'.</span>':'')+'</div>'; };
   let html=''; let shown=0;
-  reqGroups().forEach(g=>{ const its=g.items.map(a=>reqById(a[0])).filter(it=>{ if(filt&&!(it.name.toLowerCase().includes(filt))) return false; if(mode==='todo') return !resolved(it)||V.placeFor===it.id||V.aliasFor===it.id||V.keepShown===it.id; if(mode==='have') return haveLoose(it)||V.placeFor===it.id||V.aliasFor===it.id||V.keepShown===it.id; return true; });
+  reqGroups().forEach(g=>{ const its=g.items.map(a=>reqById(a[0])).filter(it=>{ if(filt&&!(it.name.toLowerCase().includes(filt))) return false; if(mode==='todo') return !resolved(it)||V.placeFor===it.id||V.aliasFor===it.id||V.keepShown===it.id; if(mode==='have') return haveLoose(t.id,it)||V.placeFor===it.id||V.aliasFor===it.id||V.keepShown===it.id; return true; });
     if(!its.length) return; shown+=its.length;
     html+='<div class="reqgrp">'+esc(g.g)+'</div><div class="stack" style="gap:8px">'+its.map(card).join('')+'</div>'; });
   const pct=need.length?Math.round(doneN/need.length*100):100;
@@ -1100,7 +1099,7 @@ function placeView(){
     (doneN===need.length?'<div class="card summary st-ok"><b>All required items have a location.</b><span class="muted">'+optLeft+' optional item'+(optLeft===1?'':'s')+' left: give each a location, or tap Not carried.</span></div>':'');
   return topbar('Place the list · '+t.name,'Setup')+(doneN===need.length&&mode==='todo'?'<div class="banner" style="margin-bottom:8px">All required items are placed. What is left below is optional.</div>':'')+
     '<div class="pbar"><div class="row between"><b>'+doneN+' of '+need.length+' required items placed</b><span class="muted">'+pct+'%</span></div><div class="progress"><i class="p" style="width:'+pct+'%"></i></div>'+
-    '<div class="row"><div class="seg2" role="group"><button data-act="placemode" data-v="todo" aria-pressed="'+(mode==='todo')+'">Still to place</button><button data-act="placemode" data-v="all" aria-pressed="'+(mode==='all')+'">Whole list</button>'+(haveLooseList().length||mode==='have'?'<button data-act="placemode" data-v="have" aria-pressed="'+(mode==='have')+'">We have, not placed ('+haveLooseList().length+')</button>':'')+'</div></div>'+
+    '<div class="row"><div class="seg2" role="group"><button data-act="placemode" data-v="todo" aria-pressed="'+(mode==='todo')+'">Still to place</button><button data-act="placemode" data-v="all" aria-pressed="'+(mode==='all')+'">Whole list</button>'+(haveLooseList(t.id).length||mode==='have'?'<button data-act="placemode" data-v="have" aria-pressed="'+(mode==='have')+'">We have, not placed ('+haveLooseList(t.id).length+')</button>':'')+'</div></div>'+
     '<div class="search">'+ico('search')+'<input id="reqq" data-inp="reqq" value="'+esc(V.reqQ||'')+'" placeholder="Find on the list (name or nickname)…" autocomplete="off"></div></div>'+
     '<p class="hint" style="margin:0 0 6px">Go down the list. For each item tap <b>Add location</b>, pick the compartment or bag, and type how many are there. Add more locations if it is split up. Items you place drop off "Still to place".</p>'+
     html+endMsg+
@@ -1277,7 +1276,7 @@ function summaryHTML(tid){
 function truckView(){
   const t=truck(V.tid); if(!t) return homeView();
   if(V.setup){ const rq=blsAll().filter(x=>!x.opt); const dn=rq.filter(it=>reqPlacedQty(t.id,it)>=Math.max(1,it.req)).length; return tabHead('Setup')+unitSheet()+(()=>{ const nC=containersOf(t.id).length; return '<div class="steps"><div class="step '+(nC?'done':'cur')+'"><span class="num">'+(nC?'✓':'1')+'</span><span><b>Compartments and bags</b><small>'+(nC?nC+' set up below. Add more any time.':'Add each compartment, then the bags inside it.')+'</small></span><span></span></div>'+
-      '<div class="step '+(dn===rq.length?'done':nC?'cur':'')+'"><span class="num">'+(dn===rq.length?'✓':'2')+'</span><span><b>Place the list (BLS + IALS)</b><small>'+dn+' of '+rq.length+' required items placed'+(haveLooseList().length?'<br><span class="haveflag">'+haveLooseList().length+' you have but have not placed</span>':'')+'</small></span><button class="btn small '+(nC?'primary':'')+'" data-act="reqtruck">'+(dn?'Continue':'Start')+'</button></div></div>'; })()+'<div class="sec"><span class="lbl">Truck photo</span></div>'+truckPhotoPanel(t)+truckBody(t); }
+      '<div class="step '+(dn===rq.length?'done':nC?'cur':'')+'"><span class="num">'+(dn===rq.length?'✓':'2')+'</span><span><b>Place the list (BLS + IALS)</b><small>'+dn+' of '+rq.length+' required items placed'+(haveLooseList(t.id).length?'<br><span class="haveflag">'+haveLooseList(t.id).length+' you have but have not placed</span>':'')+'</small></span><button class="btn small '+(nC?'primary':'')+'" data-act="reqtruck">'+(dn?'Continue':'Start')+'</button></div></div>'; })()+'<div class="sec"><span class="lbl">Truck photo</span></div>'+truckPhotoPanel(t)+truckBody(t); }
   const rx=rsOn(t.id);
   if(rx) return tabHead('Restock')+'<p class="hint" style="margin:0 0 12px">Find what you used: search for it, or open the compartment and bag. Tap <b>+ Restock</b> on each item.</p>'+truckBody(t)+rsBasket(rx);
   return truckPage(t);
