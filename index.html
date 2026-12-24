@@ -129,6 +129,8 @@ svg.truck text{font-family:var(--f-display);font-weight:700;fill:var(--ink);poin
 .ccard.st-idle{border-color:var(--line)}
 .ccard .ph{aspect-ratio:4/3;width:100%;background:var(--bg);position:relative;overflow:hidden;display:grid;place-items:center}
 .ccard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ccard .ph.full{display:block}
+.ccard .ph.full img{position:absolute;inset:0;object-fit:contain}
 .noimg{display:grid;justify-items:center;gap:4px;color:var(--muted)}
 .noimg svg{width:40px;height:40px}
 .noimg b{font-family:var(--f-display);font-size:30px;color:var(--ink);line-height:1}
@@ -1289,7 +1291,7 @@ function truckBody(t){
   const groups=LOCS.map(([loc,label])=>{ const L=C.filter(c=>c.loc===loc); if(!L.length) return '';
     return '<div class="grouph"><span class="lbl">'+label+'</span></div><div class="cgrid">'+L.map(c=>{ const s=nodeStats(c,cur); const th=c.photo?fullOf(c.photo.file):'';
       const sub= s.fail?'<small class="alert">'+s.fail+' failed</small>': cur?'<small>'+(s.pass+s.fail)+' of '+s.total+' checked</small>':'<small>'+s.total+' item'+(s.total===1?'':'s')+'</small>';
-      return '<button class="ccard st-'+s.st+'" data-act="open" data-n="'+esc(c.id)+'"><span class="ph">'+(th?'<img src="'+esc(th)+'" alt=""><span class="cbadge">'+esc(c.code||'')+'</span>':'<span class="noimg">'+ico('door')+'<b>'+esc(c.code||'')+'</b></span>')+'</span><span class="cm"><b>'+esc(c.name)+'</b>'+sub+'</span></button>'; }).join('')+'</div>'; }).join('');
+      return '<button class="ccard st-'+s.st+'" data-act="open" data-n="'+esc(c.id)+'"><span class="ph'+(th?' full':'')+'">'+(th?'<img src="'+esc(th)+'" alt=""><span class="cbadge">'+esc(c.code||'')+'</span>':'<span class="noimg">'+ico('door')+'<b>'+esc(c.code||'')+'</b></span>')+'</span><span class="cm"><b>'+esc(c.name)+'</b>'+sub+'</span></button>'; }).join('')+'</div>'; }).join('');
   return search+'<div style="min-width:0">'+(groups||'<div class="card muted">No compartments yet.'+(V.setup?'':' A supervisor adds them in Truck setup.')+'</div>')+(V.setup?'<div class="grouph"><span></span></div><button class="addcard" data-act="addcomp" style="width:100%">+ Add compartment</button>':'')+'</div>';
 }
 function needsList(tid){
