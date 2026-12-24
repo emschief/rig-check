@@ -124,8 +124,7 @@ svg.truck text{font-family:var(--f-display);font-weight:700;fill:var(--ink);poin
 .ldot{width:12px;height:12px;border-radius:3px;background:var(--s);display:inline-block}
 .grouph{display:flex;justify-content:space-between;align-items:end;margin:18px 0 8px}
 .grouph:first-child{margin-top:0}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-@media (max-width:460px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:640px;margin-inline:auto}
 .ccard{display:flex;flex-direction:column;padding:0;text-align:left;border-radius:14px;overflow:hidden;background:var(--panel);border:3px solid var(--s)}
 .ccard.st-idle{border-color:var(--line)}
 .ccard .ph{aspect-ratio:4/3;width:100%;background:var(--bg);position:relative;overflow:hidden;display:grid;place-items:center}
@@ -798,23 +797,6 @@ const kindIcon=n=>n.kind==='item'?ico('item'):(/box|kit|cabinet|drawer|shelf/i.t
 
 /* ---------- top-down diagram, built from compartment locations ---------- */
 function split(x,y,w,h,n,dir,gap){ gap=gap||6; const out=[]; for(let i=0;i<n;i++){ if(dir==='v'){ const hh=(h-gap*(n-1))/n; out.push({x,y:y+i*(hh+gap),w,h:hh}); } else { const ww=(w-gap*(n-1))/n; out.push({x:x+i*(ww+gap),y,w:ww,h}); } } return out; }
-function diagram(tid){
-  const by={}; topComps(tid).forEach(c=>(by[c.loc]=by[c.loc]||[]).push(c));
-  const g=[]; const put=(L,boxes)=>L.forEach((c,i)=>g.push(Object.assign({c},boxes[i])));
-  const area={hood:[96,14,128,48,'h'],cab:[74,68,172,80,'h'],driver:[12,166,40,348,'v'],curb:[268,166,40,348,'v'],rear:[56,540,208,40,'h'],interior:[66,168,188,338,'grid']};
-  const empty=[];
-  Object.entries(area).forEach(([loc,[x,y,w,h,dir]])=>{ const L=by[loc]; if(!L){ empty.push('<rect class="emptyslot" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/>'); return; }
-    if(dir==='grid'){ const n=L.length,cols=n>=2?2:1,rows=Math.ceil(n/cols),rh=(h-6*(rows-1))/rows; L.forEach((c,i)=>{ const r=Math.floor(i/cols),col=i%cols,lastOdd=cols===2&&i===n-1&&n%2===1,ww=(lastOdd||cols===1)?w:(w-6)/2; g.push({c,x:x+(lastOdd?0:col*((w-6)/2+6)),y:y+r*(rh+6),w:ww,h:rh}); }); }
-    else put(L,split(x,y,w,h,L.length,dir)); });
-  const cur=curOf(tid);
-  const slots=g.map(({c,x,y,w,h})=>{ const s=nodeStats(c,cur).st; const label=c.code||c.name.slice(0,4); const fs=w<50?14:17;
-    return '<g class="slot st-'+s+'" data-act="open" data-n="'+esc(c.id)+'" role="button" aria-label="'+esc(c.name)+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(c.loc==='hood'?14:6)+'"/><text x="'+(x+w/2)+'" y="'+(y+h/2+6)+'" text-anchor="middle" font-size="'+fs+'">'+esc(label)+'</text>'+(s!=='idle'?'<circle cx="'+(x+w-9)+'" cy="'+(y+9)+'" r="4.5" fill="var(--s)"/>':'')+'</g>'; }).join('');
-  return '<svg class="truck" viewBox="0 0 320 588" role="group" aria-label="Truck from above">'+
-    '<rect x="60" y="88" width="12" height="38" rx="3" fill="var(--truck-line)"/><rect x="248" y="88" width="12" height="38" rx="3" fill="var(--truck-line)"/>'+
-    '<rect x="56" y="158" width="208" height="372" rx="6" fill="var(--truck)" stroke="var(--truck-line)" stroke-width="2"/><rect x="56" y="520" width="208" height="10" fill="var(--stripe)" opacity=".85"/>'+
-    '<text x="32" y="156" text-anchor="middle" font-size="11" style="fill:var(--muted);letter-spacing:.08em">DRIVER</text><text x="288" y="156" text-anchor="middle" font-size="11" style="fill:var(--muted);letter-spacing:.08em">CURB</text>'+
-    empty.join('')+slots+'</svg>';
-}
 
 /* ---------- view state ---------- */
 const V={screen:'home',tid:null,nid:null,tab:'truck',q:'',edit:false,hl:null,arm:null,finishArm:false,spotSel:null,moveId:null,addKind:'Bag',photoKey:null,setup:false,setupBy:'',pick:[],logTruck:'',logRows:null,creditDays:30,addCrew:false};
@@ -1305,11 +1287,10 @@ function truckBody(t){
   }
   const cur=curOf(t.id); const C=topComps(t.id);
   const groups=LOCS.map(([loc,label])=>{ const L=C.filter(c=>c.loc===loc); if(!L.length) return '';
-    return '<div class="grouph"><span class="lbl">'+label+'</span></div><div class="cgrid">'+L.map(c=>{ const s=nodeStats(c,cur); const th=nodeThumb(c);
+    return '<div class="grouph"><span class="lbl">'+label+'</span></div><div class="cgrid">'+L.map(c=>{ const s=nodeStats(c,cur); const th=c.photo?fullOf(c.photo.file):'';
       const sub= s.fail?'<small class="alert">'+s.fail+' failed</small>': cur?'<small>'+(s.pass+s.fail)+' of '+s.total+' checked</small>':'<small>'+s.total+' item'+(s.total===1?'':'s')+'</small>';
       return '<button class="ccard st-'+s.st+'" data-act="open" data-n="'+esc(c.id)+'"><span class="ph">'+(th?'<img src="'+esc(th)+'" alt=""><span class="cbadge">'+esc(c.code||'')+'</span>':'<span class="noimg">'+ico('door')+'<b>'+esc(c.code||'')+'</b></span>')+'</span><span class="cm"><b>'+esc(c.name)+'</b>'+sub+'</span></button>'; }).join('')+'</div>'; }).join('');
-  return search+'<div class="tgrid"><div class="diag card">'+diagram(t.id)+'<div class="legend"><span class="st-ok"><i class="ldot"></i>Passed</span><span class="st-prog"><i class="ldot"></i>In progress</span><span class="st-short"><i class="ldot"></i>Failed</span><span class="st-crit"><i class="ldot"></i>Critical</span></div></div>'+
-    '<div style="min-width:0">'+(groups||'<div class="card muted">No compartments yet.'+(V.setup?'':' A supervisor adds them in Truck setup.')+'</div>')+(V.setup?'<div class="grouph"><span></span></div><button class="addcard" data-act="addcomp" style="width:100%">+ Add compartment</button>':'')+'</div></div>';
+  return search+'<div style="min-width:0">'+(groups||'<div class="card muted">No compartments yet.'+(V.setup?'':' A supervisor adds them in Truck setup.')+'</div>')+(V.setup?'<div class="grouph"><span></span></div><button class="addcard" data-act="addcomp" style="width:100%">+ Add compartment</button>':'')+'</div>';
 }
 function needsList(tid){
   const cur=curOf(tid);
