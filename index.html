@@ -129,8 +129,8 @@ svg.truck text{font-family:var(--f-display);font-weight:700;fill:var(--ink);poin
 .ccard.st-idle{border-color:var(--line)}
 .ccard .ph{aspect-ratio:4/3;width:100%;background:var(--bg);position:relative;overflow:hidden;display:grid;place-items:center}
 .ccard .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ccard .ph.full{aspect-ratio:auto}
-.ccard .ph.full img{height:auto}
+.ccard .ph.full{display:block}
+.ccard .ph.full img{position:absolute;inset:0;object-fit:contain}
 .noimg{display:grid;justify-items:center;gap:4px;color:var(--muted)}
 .noimg svg{width:40px;height:40px}
 .noimg b{font-family:var(--f-display);font-size:30px;color:var(--ink);line-height:1}
