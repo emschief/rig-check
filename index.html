@@ -564,7 +564,13 @@ h1{letter-spacing:.005em}
 @media (prefers-color-scheme: dark){.haveflag{color:#FBBF24}}
 .haveflag.ok{color:var(--muted)}
 #printrep{display:none}
-@media print{body{background:#fff!important;color:#000!important;padding:0!important}body>*:not(#printrep){display:none!important}#printrep{display:block;font-family:sans-serif;color:#000}#printrep h1{font-size:22px;margin:0 0 4px}#printrep table{border-collapse:collapse;width:100%}#printrep th,#printrep td{border:1px solid #666;padding:6px 10px;text-align:left}}
+.monthcard{padding:6px 0;min-width:0}
+.monthwrap{overflow-x:auto}
+.monthwrap table{border-collapse:collapse;width:100%;font-size:15px}
+.monthwrap th,.monthwrap td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.monthwrap th:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}
+.monthwrap thead th{font-size:13px;color:var(--muted)}
+@media print{body{background:#fff!important;color:#000!important;padding:0!important}body>*:not(#printrep){display:none!important}#printrep{display:block;font-family:sans-serif;color:#000}@page{size:landscape;margin:12mm}#printrep h1{font-size:22px;margin:0 0 4px}#printrep table{border-collapse:collapse;width:100%;font-size:12px}#printrep th,#printrep td{border:1px solid #666;padding:4px 6px;text-align:left}}
 </style>
 </head><body>
 <div class="wrap" id="app"><div class="loading">Loading trucks…</div></div>
@@ -1226,28 +1232,32 @@ function crewTally(K,since){
   const names=Object.keys(tally).sort((a,b)=>(tally[b].checks+tally[b].rs)-(tally[a].checks+tally[a].rs)||a.localeCompare(b));
   return {tally,names};
 }
-function crewRows(){
-  const days=V.creditDays; const since=days?Date.now()-days*864e5:0;
-  const {tally}=crewTally(list('checks/').filter(k=>k.ts>=since),since);
-  const all=new Set(roster().concat(Object.keys(tally)));
-  const rows=[...all].map(n=>[n,tally[n]?tally[n].checks:0]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  const span=days?new Date(since).toLocaleDateString()+' to '+new Date().toLocaleDateString():'All time, as of '+new Date().toLocaleDateString();
-  return {rows,span,days};
+function crewMonths(limit){
+  const key=d=>d.getFullYear()*12+d.getMonth();
+  const K=list('checks/'); const now=key(new Date());
+  let first=K.reduce((m,k)=>Math.min(m,key(new Date(k.ts))),now); if(limit) first=Math.max(first,now-limit+1);
+  const months=[]; for(let m=now;m>=first;m--) months.push(m);
+  const by={}; roster().forEach(n=>by[n]={});
+  K.forEach(k=>{ const m=key(new Date(k.ts)); if(m<first||m>now) return; crewArr(k.crew).forEach(n=>{ by[n]=by[n]||{}; by[n][m]=(by[n][m]||0)+1; }); });
+  const rows=Object.keys(by).map(n=>{ const c=months.map(m=>by[n][m]||0); return [n].concat(c,[c.reduce((x,y)=>x+y,0)]); }).sort((a,b)=>b[b.length-1]-a[a.length-1]||a[0].localeCompare(b[0]));
+  const head=['Provider'].concat(months.map(m=>new Date(Math.floor(m/12),m%12,1).toLocaleDateString([], {month:'short',year:'numeric'})),['Total']);
+  return {head,rows};
 }
+const crewTable=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i?'<td>'+v+'</td>':'<th>'+esc(v)+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
 function crewCSV(){
-  const {rows,span}=crewRows();
+  const {head,rows}=crewMonths(0);
   const cell=v=>{ let x=String(v); if(/^[=+@-]/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; };
-  return [['Rig checks by provider',''],[span,''],['Provider','Rig checks']].concat(rows).map(r=>r.map(cell).join(',')).join('\r\n');
+  return [head].concat(rows).map(r=>r.map(cell).join(',')).join('\r\n');
 }
 function crewExport(){
   const url=URL.createObjectURL(new Blob(['\ufeff'+crewCSV()],{type:'text/csv;charset=utf-8'}));
-  const a=document.createElement('a'); a.href=url; a.download='rig-checks-by-provider-'+dayKey()+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
+  const a=document.createElement('a'); a.href=url; a.download='rig-checks-by-month-'+dayKey()+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 function crewPrint(){
-  const {rows,span}=crewRows();
+  const {head,rows}=crewMonths(12);
   let el=document.getElementById('printrep'); if(el) el.remove();
   el=document.createElement('div'); el.id='printrep';
-  el.innerHTML='<h1>Rig checks by provider</h1><p>'+esc(span)+'</p><table><thead><tr><th>Provider</th><th>Rig checks</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>';
+  el.innerHTML='<h1>Rig checks by provider, by month</h1><p>Printed '+esc(new Date().toLocaleDateString())+'</p>'+crewTable(head,rows);
   document.body.appendChild(el); window.print();
 }
 function crewPage(){
@@ -1255,8 +1265,9 @@ function crewPage(){
   const K=list('checks/').filter(k=>k.ts>=since).sort((a,b)=>b.ts-a.ts);
   const {tally,names}=crewTally(K,since);
   const seg='<div class="seg2" role="group">'+[[7,'7 days'],[30,'30 days'],[90,'90 days'],[0,'All time']].map(([d,l])=>'<button data-act="creditdays" data-v="'+d+'" aria-pressed="'+(days===d)+'">'+l+'</button>').join('')+'</div>';
-  const tools=isAdmin()?'<div class="row" style="gap:10px"><button class="btn primary" data-act="crewexport">Export spreadsheet</button><button class="btn" data-act="crewprint">Print</button></div>':'';
-  return topbar('Crew credit',V.backTo==='reports'?'Reports':V.backTo==='hist'?'History':'Home')+'<div class="stack">'+seg+tools+
+  const mo=isAdmin()?crewMonths(12):null;
+  const tools=mo?'<div class="lbl">Rig checks by month</div><div class="card monthcard"><div class="monthwrap">'+crewTable(mo.head,mo.rows)+'</div></div><div class="row" style="gap:10px"><button class="btn primary" data-act="crewexport">Export spreadsheet</button><button class="btn" data-act="crewprint">Print</button></div><div class="lbl">Totals</div>':'';
+  return topbar('Crew credit',V.backTo==='reports'?'Reports':V.backTo==='hist'?'History':'Home')+'<div class="stack">'+tools+seg+
     '<div class="card"><div class="credit"><div class="lbl"><span>Crew member</span><span>Rig checks</span><span>Restocks</span><span>Items</span></div>'+(names.length?names.map(n=>'<div><b>'+esc(n)+'</b><span class="mono">'+tally[n].checks+'</span><span class="mono">'+tally[n].rs+'</span><span class="mono muted">'+tally[n].items+'</span></div>').join(''):'<p class="muted">No checks or restocks in this time.</p>')+'</div></div>'+
     (K.length?'<div class="lbl">Recent checks</div><div class="card" style="padding:6px 12px">'+K.slice(0,30).map(k=>'<div class="logrow"><span class="when">'+new Date(k.ts).toLocaleDateString([], {month:'short',day:'numeric'})+' '+fmtT(k.ts)+'</span><span><b>'+esc(k.truckName||'')+'</b> · '+esc(crewText(k.crew)||'—')+'</span><span class="who">'+(k.credit?Object.entries(k.credit).map(([n,c])=>esc(n)+' '+c).join(' · '):'')+'</span></div>').join('')+'</div>':'')+'</div>';
 }
@@ -1303,7 +1314,7 @@ function restockHub(){
 }
 function historyPage(){
   const t=truck(V.tid); if(!t) return homeView();
-  const rep=isAdmin()?'<button class="btn wide" data-act="provreport" style="margin-bottom:12px">'+ico('people')+' Rig checks by provider · export or print</button>':'';
+  const rep=isAdmin()?'<button class="btn wide" data-act="provreport" style="margin-bottom:12px">'+ico('people')+' Rig checks by provider by month · export or print</button>':'';
   if(V.backTo==='tab') return tabHead('History')+rep+historyView(t)+unitSheet();
   return topbar('History · '+t.name,V.backTo==='reports'?'Reports':'More')+rep+historyView(t);
 }
