@@ -4,7 +4,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#b42318">
 <title>EMS Responses</title>
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EMS Responses">
+<script>
+// iPhone/iPad home screen apps start from the manifest address, which would drop the key, so skip the manifest there.
+if(!(/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))){
+ var m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m)}
+</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -26,6 +32,7 @@ main{padding:12px}.card{background:var(--card);border:1px solid var(--bd);border
 </style></head><body>
 <header><div class="tabs" id="tabs"></div><input id="q" type="search" placeholder="Search responses">
 <div class="bar"><span id="st">Loading...</span><button id="rf">Refresh</button></div></header>
+<div id="setup" hidden style="padding:12px"><input id="kl" type="text" placeholder="Paste your full link here" autocomplete="off"></div>
 <main id="list"></main>
 <script>
 // The access key is never stored in this repository. It arrives after "#key=" and is remembered on this device.
@@ -39,7 +46,7 @@ try{seen=JSON.parse(get('emsresp_seen')||'{}')}catch(e){}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function status(t){$('st').textContent=t}
 function load(){
- var k=key();if(!k){status('Open the full link (with #key=...) once on this phone.');return}
+ var k=key();$('setup').hidden=!!k;if(!k){status('Paste your full link (with #key=...) once on this device.');return}
  status('Loading...');
  fetch(API+'?format=json&key='+encodeURIComponent(k),{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
  .then(function(r){return r.json()})
@@ -60,7 +67,8 @@ function draw(){var tabs=$('tabs');tabs.textContent='';
   var d=el('div','det');s.headers.forEach(function(h,i){if(!r.v[i])return;d.appendChild(el('div','q',h));d.appendChild(el('div','a',r.v[i]))});
   c.appendChild(d);top.onclick=function(){c.classList.toggle('open')};list.appendChild(c)});
  if(!rows.length)list.appendChild(el('div','s','No responses.'))}
-$('q').oninput=draw;$('rf').onclick=load;
+$('q').oninput=draw;
+$('kl').oninput=function(){var m=this.value.match(/key=([0-9a-f]{20,})/i);if(m){put('emsresp_key',m[1]);this.value='';load()}};$('rf').onclick=load;
 document.addEventListener('visibilitychange',function(){if(document.hidden)markSeen();else load()});
 window.addEventListener('hashchange',load);
 load();
