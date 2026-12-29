@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#b42318">
+<title>EMS Responses</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#667085;--ac:#b42318;--bd:#e4e7ec}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b2026;--tx:#eceff3;--mut:#9aa4b2;--bd:#2b323b}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--bd);z-index:2}
+.tabs{display:flex;gap:6px;overflow-x:auto}button{font:inherit}
+.tab{padding:8px 12px;border-radius:18px;border:1px solid var(--bd);background:var(--card);white-space:nowrap;color:var(--tx)}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input{width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+main{padding:12px}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;padding:12px}
+.top{display:flex;justify-content:space-between;gap:8px;cursor:pointer}.t{font-weight:600}.s{color:var(--mut);font-size:14px}
+.new{background:var(--ac);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;height:fit-content}
+.det{display:none;margin-top:10px;border-top:1px solid var(--bd);padding-top:8px}.card.open .det{display:block}
+.q{color:var(--mut);font-size:13px;margin-top:8px}.a{white-space:pre-wrap}
+.bar{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;padding-top:6px}
+.bar button{border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);padding:4px 10px}
+</style></head><body>
+<header><div class="tabs" id="tabs"></div><input id="q" type="search" placeholder="Search responses">
+<div class="bar"><span id="st">Loading...</span><button id="rf">Refresh</button></div></header>
+<main id="list"></main>
+<script>
+// The access key is never stored in this repository. It arrives after "#key=" and is remembered on this device.
+var API='https://script.google.com/macros/s/AKfycbyOAq-rdZTyiMVVwHFfzUM8J2iM3WPNo-iIy2tzSbaZglWDmaWiRl8etHSMEDlfZY5vLA/exec';
+var DATA=[],cur=0,seen={};
+function $(i){return document.getElementById(i)}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function key(){var m=location.hash.match(/key=([0-9a-f]+)/i);if(m){put('emsresp_key',m[1]);return m[1]}return get('emsresp_key')||''}
+try{seen=JSON.parse(get('emsresp_seen')||'{}')}catch(e){}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function status(t){$('st').textContent=t}
+function load(){
+ var k=key();if(!k){status('Open the full link (with #key=...) once on this phone.');return}
+ status('Loading...');
+ fetch(API+'?format=json&key='+encodeURIComponent(k),{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
+ .then(function(r){return r.json()})
+ .then(function(d){if(!d.ok)throw new Error(d.error||'Not authorized');DATA=d.sheets;draw();status('Updated '+new Date().toLocaleTimeString())})
+ .catch(function(e){status('Could not load: '+e.message)})}
+function ts(r){var t=Date.parse(r.v[0]);return isNaN(t)?0:t}
+function markSeen(){var s=DATA[cur];if(s&&s.rows.length){seen[s.key]=s.rows[s.rows.length-1].n;put('emsresp_seen',JSON.stringify(seen))}}
+function draw(){var tabs=$('tabs');tabs.textContent='';
+ DATA.forEach(function(s,i){var last=seen[s.key]||0,n=s.rows.filter(function(r){return r.n>last}).length;
+  var b=el('button','tab'+(i==cur?' on':''),s.title+(n?' ('+n+' new)':''));b.onclick=function(){markSeen();cur=i;draw()};tabs.appendChild(b)});
+ var s=DATA[cur];if(!s)return;var q=$('q').value.toLowerCase(),last=seen[s.key]||0;
+ var rows=s.rows.slice().sort(function(a,b){return ts(b)-ts(a)||b.n-a.n}).filter(function(r){return !q||r.v.join(' ').toLowerCase().indexOf(q)>-1});
+ var list=$('list');list.textContent='';
+ rows.forEach(function(r){var c=el('div','card'),top=el('div','top'),l=el('div'),pre=s.key=='precc';
+  l.appendChild(el('div','t',(pre?r.v[1]:r.v[2]||r.v[1])||'Response'));
+  l.appendChild(el('div','s',(pre?(r.v[2]||'')+' · '+(r.v[4]||''):'By '+(r.v[1]||''))+' · '+r.v[0]));top.appendChild(l);
+  if(r.n>last)top.appendChild(el('span','new','NEW'));c.appendChild(top);
+  var d=el('div','det');s.headers.forEach(function(h,i){if(!r.v[i])return;d.appendChild(el('div','q',h));d.appendChild(el('div','a',r.v[i]))});
+  c.appendChild(d);top.onclick=function(){c.classList.toggle('open')};list.appendChild(c)});
+ if(!rows.length)list.appendChild(el('div','s','No responses.'))}
+$('q').oninput=draw;$('rf').onclick=load;
+document.addEventListener('visibilitychange',function(){if(document.hidden)markSeen();else load()});
+window.addEventListener('hashchange',load);
+load();
+</script></body></html>
